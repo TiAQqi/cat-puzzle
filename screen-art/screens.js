@@ -27,13 +27,14 @@ function collection(ctx,state,assets,ui){
   ui.image(ctx,art,`collection-tag-${state.collectionFilter||0}`,77+(state.collectionFilter||0)*235,501,240,94);
   entries(state).forEach((entry,i)=>{
     const x=GRID.x+i%4*GRID.dx,y=GRID.y+Math.floor(i/4)*GRID.dy;
+    const trial=state.catTrial,isTrial=Boolean(trial&&trial.id===entry.id&&trial.remaining>0&&!entry.claimed);
     ui.image(ctx,art,`collection-card-${entry.ready?i%4:4}`,x,y,GRID.w,GRID.h);
     // Keep portraits inside the inset above the nameplate; the image plates have fixed centers.
     if(entry.ready)ui.image(ctx,art,`portrait-${entry.portrait}`,x+22.5,y+12,140,135);
     else ui.image(ctx,art,`locked-portrait-${entry.portrait%8}`,x+29.5,y+18,126,127);
     ui.text(ctx,entry.ready?entry.name:'???',x+GRID.w/2,y+161,27,'#784323',148);
-    ui.text(ctx,entry.ready?(entry.claimed?'已解锁':'待领取'):'未解锁',x+GRID.w/2,y+199,22,'#fff4df',124);
-    if(entry.id===adoption.selected)ui.image(ctx,art,'check',x+130,y+12,44,44);
+    ui.text(ctx,entry.ready?(entry.claimed?'已解锁':'待领取'):(isTrial?`试用剩${trial.remaining}局`:'未解锁'),x+GRID.w/2,y+199,22,'#fff4df',124);
+    if(entry.id===adoption.selected||isTrial)ui.image(ctx,art,'check',x+130,y+12,44,44);
   });
   if(state.collectionMessage)ui.text(ctx,state.collectionMessage,426,1590,22,'#845132',690);
   ctx.restore();
@@ -54,17 +55,30 @@ function settings(ctx,state,art,ui){
 }
 function tutorial(ctx,state,art,ui){ui.image(ctx,art,`tutorial-step-${Math.max(0,Math.min(2,state.tutorialStep))}`,27,515,336,220);}
 function rules(ctx,art,ui){ui.image(ctx,art,'rules-v2',20,183,350,110);}
-function collectionTap(x,y,state,{persist,receiveCat}){
+function collectionTap(x,y,state,{persist,receiveCat,tryCat}){
   const action=collectionAction(x,y,state);if(!action)return;
   state.collectionMessage='';
-  if(action.type==='filter'){state.collectionFilter=action.value;return;}
-  if(action.type==='home'){state.screen='home';state.homeStartedAt=Date.now();return;}
-  if(action.type==='levels'){state.levelPage=Math.floor(state.unlocked/20);state.screen='levels';return;}
-  if(action.type==='rewards'){const index=pendingCat(state.adoption);if(index>=0)receiveCat(index);else state.collectionMessage='暂时没有可领取的伙伴，继续闯关吧';return;}
+  if(action.type==='filter'){state.trialCandidate=-1;state.collectionFilter=action.value;return;}
+  if(action.type==='home'){state.trialCandidate=-1;state.screen='home';state.homeStartedAt=Date.now();return;}
+  if(action.type==='levels'){state.trialCandidate=-1;state.levelPage=Math.floor(state.unlocked/20);state.screen='levels';return;}
+  if(action.type==='rewards'){state.trialCandidate=-1;const index=pendingCat(state.adoption);if(index>=0)receiveCat(index);else state.collectionMessage='暂时没有可领取的伙伴，继续闯关吧';return;}
   const entry=action.entry;
-  if(entry.future){state.collectionMessage='神秘伙伴尚未开放，敬请期待';return;}
-  if(!entry.ready){state.collectionMessage=`完成第 ${entry.level} 关即可解锁`;return;}
-  if(entry.claimed){selectCat(state.adoption,entry.id);persist();state.screen='home';state.homeStartedAt=Date.now();}
-  else receiveCat(entry.id);
+  if(entry.future){state.trialCandidate=-1;state.collectionMessage='神秘伙伴尚未开放，敬请期待';return;}
+  if(!entry.ready){
+    if(typeof tryCat==='function'){
+      if(state.catTrial?.id===entry.id&&state.catTrial.remaining>0){
+        state.collectionMessage=`正在试用${entry.name}（剩余 ${state.catTrial.remaining} 局）`;
+      }else if(state.trialCandidate===entry.id){
+        state.trialCandidate=-1;tryCat(entry.id);
+      }else{
+        state.trialCandidate=entry.id;
+        state.collectionMessage=`完成第 ${entry.level} 关解锁 · 再点可看广告试用 3 局`;
+      }
+    }else state.collectionMessage=`完成第 ${entry.level} 关即可解锁`;
+    return;
+  }
+  state.trialCandidate=-1;
+  if(entry.claimed){state.catTrial=null;selectCat(state.adoption,entry.id);persist();state.screen='home';state.homeStartedAt=Date.now();}
+  else{state.catTrial=null;receiveCat(entry.id);}
 }
 module.exports={FILES,load,collection,settings,tutorial,rules,collectionTap,settingsAction};

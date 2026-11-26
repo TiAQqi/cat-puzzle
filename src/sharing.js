@@ -1,8 +1,8 @@
-const { CATS } = require('./adoption');
+const { CATS, activeCat } = require('./adoption');
 const { drawAdoptedCat } = require('./adoptionRender');
 const imageCache = new Map();
 function shareImage(state, assets) {
-  const selected = state.adoption?.selected ?? -1;
+  const selected = activeCat(state);
   if (imageCache.has(selected)) return imageCache.get(selected);
   try {
     if (selected >= 0 ? !assets.adoptionIdle : !assets.catIdle) return 'assets/app-icon.png';
@@ -28,7 +28,7 @@ function shareImage(state, assets) {
   } catch (error) { console.warn('分享图片生成失败，使用默认图片', error); return 'assets/app-icon.png'; }
 }
 function sharePayload(state, imageUrl = 'assets/app-icon.png') {
-  const cat = CATS[state.adoption?.selected];
+  const cat = CATS[activeCat(state)];
   let title = cat ? `我在喵了个占领养了${cat.name}，一起来解谜养猫！` : '一只猫，一格好心情！来玩喵了个占';
   if (state.screen === 'result') title = state.daily ? '我完成了今日猫咪挑战，来试试你的推理！' : `我闯过了第${state.level + 1}关，来喵了个占一起领养猫咪！`;
   return { title, imageUrl, query: 'source=friend&v=4' };

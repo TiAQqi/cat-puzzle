@@ -1,7 +1,7 @@
 // All static visual surfaces in this renderer come from generated image assets.
-const {CATS}=require('../src/adoption');
+const {CATS,activeCat}=require('../src/adoption');
 const {drawAdoptedCat}=require('../src/adoptionRender');
-const {monthDays,REWARDS}=require('../src/dailyCalendar');
+const {monthDays,REWARDS,calendarPlayMode}=require('../src/dailyCalendar');
 const {TRACK_NAMES}=require('../src/music');
 const {toolButton}=require('../src/uiDecor');
 let fontFamily='sans-serif';
@@ -124,10 +124,10 @@ function render(ctx,state,assets,shared,formatTime){
   if(!art||!['opening','levels','dailyCalendar','collection','adoptionReward','result','fail','rank','settings'].includes(screen))return false;
   if(screenRenderer&&screen==='collection'&&art['collection-shell']){screenRenderer.collection(ctx,state,assets,module.exports);return true;}
   if(screenRenderer&&screen==='settings'&&art['settings-shell']){screenRenderer.settings(ctx,state,art,module.exports);return true;}
-  const age=Date.now()-(state.homeStartedAt||0),adoption=state.adoption||{selected:-1,claimed:[],completed:0};
+  const age=Date.now()-(state.homeStartedAt||0),adoption=state.adoption||{selected:-1,claimed:[],completed:0},currentCat=activeCat(state);
   if(screen==='opening'){
     image(ctx,art,'logo',35,100,320,160);
-    cat(ctx,state,assets,adoption.selected,100,190,190,285,age);
+    cat(ctx,state,assets,currentCat,100,190,190,285,age);
     button(ctx,art,70,640,250,58,'轻点进入猫咪小屋','cream',18);
     return true;
   }
@@ -165,22 +165,28 @@ function render(ctx,state,assets,shared,formatTime){
       decoration(ctx,art,i,x+22,633,18);text(ctx,reward.name,x+61,633,12,unlocked?'#794d35':'#ae9781',76);
       text(ctx,unlocked?(state.dailyDecoration===i?'已佩戴':'已解锁'):`${count}/${reward.days}天`,x+51,655,12,'#96755c',94);
     });
-    button(ctx,art,42,710,306,64,records[today]?'查看今日成绩':'开始今日挑战');
-    text(ctx,'漏一天也没关系，印章和奖励都会留下',195,807,13);return true;
+    const mode=calendarPlayMode(state);
+    const ctaLabel=state.dailyAdPending?'广告加载中…':mode==='makeup'?'看广告补打这一天':records[today]?'查看今日成绩':'开始今日挑战';
+    button(ctx,art,42,710,306,64,ctaLabel,mode==='makeup'?'sage':'coral',18);
+    if(state.toast)text(ctx,state.toast,195,807,13,'#b55d45');
+    else if(selected===today&&records[today])button(ctx,art,78,788,234,40,state.dailyAdPending?'广告加载中…':'看广告重刷今日用时','cream',14);
+    else text(ctx,'漏一天也没关系，印章和奖励都会留下',195,807,13);
+    return true;
   }
   if(screen==='collection'){
     header(ctx,art,'collection');
     CATS.forEach((entry,index)=>{
       const x=24+index%2*176,y=132+Math.floor(index/2)*145;
       const ready=adoption.completed>=entry.level,claimed=adoption.claimed.includes(index);
-      image(ctx,art,'panel-card',x,y,166,132,ready?1:.72);
-      if(adoption.selected===index)image(ctx,art,'check',x+144,y+8,16,16);
-      ctx.save();ctx.globalAlpha=ready?1:.30;cat(ctx,state,assets,index,x+3,y+8,83,111,0);ctx.restore();
+      const isTrial=Boolean(state.catTrial?.id===index&&state.catTrial.remaining>0&&!claimed);
+      image(ctx,art,'panel-card',x,y,166,132,ready||isTrial?1:.72);
+      if(adoption.selected===index||isTrial)image(ctx,art,'check',x+144,y+8,16,16);
+      ctx.save();ctx.globalAlpha=ready||isTrial?1:.30;cat(ctx,state,assets,index,x+3,y+8,83,111,0);ctx.restore();
       text(ctx,entry.name,x+124,y+31,19);text(ctx,`${entry.level}关`,x+124,y+55,12);
-      button(ctx,art,x+86,y+77,72,33,claimed?(adoption.selected===index?'陪伴中':'换上它'):ready?'领取':'未解锁',ready&&!claimed?'coral':'cream',12);
+      button(ctx,art,x+86,y+77,72,33,claimed?(adoption.selected===index?'陪伴中':'换上它'):ready?'领取':(isTrial?`试用${state.catTrial.remaining}局`:'未解锁'),ready&&!claimed?'coral':'cream',12);
     });
     button(ctx,art,45,735,300,49,'让小墨陪伴','cream',18);
-    text(ctx,'轻点已领养的猫咪，切换首页伙伴',195,816,13);return true;
+    text(ctx,state.collectionMessage||'轻点已领养的猫咪，切换首页伙伴',195,816,13);return true;
   }
   if(screen==='adoptionReward'){
     image(ctx,art,'logo',110,-6,170,85);image(ctx,art,'title-reward',35,76,320,140);
@@ -193,7 +199,7 @@ function render(ctx,state,assets,shared,formatTime){
   }
   if(screen==='result'){
     panel(ctx,art,21,90,348,455);image(ctx,art,'logo',110,-6,170,85);image(ctx,art,'title-result',35,80,320,116);
-    const elapsed=Date.now()-(state.fx?.at||0),index=adoption.selected;
+    const elapsed=Date.now()-(state.fx?.at||0),index=currentCat;
     image(ctx,art,'celebration',55,189,280,240,.7+.2*Math.sin(elapsed/350));
     cat(ctx,state,assets,index,110,193,170,230,elapsed,true);
     text(ctx,`${index<0?'小墨':CATS[index].name}陪你过关啦`,195,448,23);
@@ -205,11 +211,12 @@ function render(ctx,state,assets,shared,formatTime){
   }
   if(screen==='fail'){
     panel(ctx,art,21,90,348,455);image(ctx,art,'logo',110,-6,170,85);image(ctx,art,'title-fail',35,80,320,116);
-    cat(ctx,state,assets,adoption.selected,110,190,170,230,age);
+    cat(ctx,state,assets,currentCat,110,190,170,230,age);
+    const maxRevives=state.maxRevives||1,reviveCount=state.reviveCount||0;
     text(ctx,'小鱼干用完啦',195,434,26);
     text(ctx,state.reviveUsed?'再试一次，猫咪等着你':'看完广告恢复 1 条小鱼干',195,474,17);
     if(!state.reviveUsed){
-      text(ctx,'保留当前棋盘 · 每局限一次',195,505,13);
+      text(ctx,maxRevives>1?`保留当前棋盘 · 本关还可复活 ${maxRevives-reviveCount} 次`:'保留当前棋盘 · 每局限一次',195,505,13);
       button(ctx,art,48,548,294,65,state.reviveAdPending?'广告加载中…':'看广告继续','sage');
       button(ctx,art,48,635,140,58,'重试本关','cream',17);button(ctx,art,202,635,140,58,'返回首页','cream',17);
     }else{button(ctx,art,48,548,294,65,'重试本关');button(ctx,art,48,640,294,58,'返回首页','cream');}

@@ -5,7 +5,7 @@ const {toolButton}=require('./uiDecor');
 const {drawCatAnim,drawBoardCatIdle}=require('./catAnim');
 const { renderAdoption, drawAdoptedCat } = require('./adoptionRender');
 const { companionName } = require('./catCompanion');
-const { CATS } = require('./adoption');
+const { CATS, activeCat } = require('./adoption');
 const { drawPlaceFeedback } = require('./placeFeedback');
 const { renderHome } = require('./home');
 const { drawSettings } = require('./audioSettings');
@@ -302,7 +302,7 @@ function render(ctx, state, width, height, sharedCanvas, assets = {}, safeTop = 
     round(ctx,33,80,324,445,30,'#fffdf8');
     const reveal=Math.min(1,age/350),bounce=Math.sin(age/260)*3;
     ctx.save();ctx.globalAlpha=reveal;
-    const selected=state.adoption?.selected??-1,catHeight=selected<0?312:277;
+    const selected=activeCat(state),catHeight=selected<0?312:277;
     if(!drawAdoptedCat(ctx,assets,selected,91,410-catHeight+bounce,208,catHeight,age,true))heroCat(ctx,195,230,1.15,true);
     ctx.restore();
     if(age<6000)sparkles(ctx,age,27);
@@ -319,13 +319,15 @@ function render(ctx, state, width, height, sharedCanvas, assets = {}, safeTop = 
     if(state.daily)button(ctx,48,738,294,56,'查看猫爪日历','#d8efdd');
   } else if(state.screen==='fail'){
     round(ctx,33,80,324,445,30,'#fffdf8');
-    const age=Date.now()-(state.fx?.at||0);
-    if(assets.catIdle)ctx.drawImage(assets.catIdle,91,98+Math.sin(age/500)*2,208,312);
+    const age=Date.now()-(state.fx?.at||0),selected=activeCat(state);
+    if(selected>=0){if(!drawAdoptedCat(ctx,assets,selected,91,410-277+Math.sin(age/500)*2,208,277,age,false))heroCat(ctx,195,230,1.15);}
+    else if(assets.catIdle)ctx.drawImage(assets.catIdle,91,98+Math.sin(age/500)*2,208,312);
     else heroCat(ctx,195,230,1.15);
+    const maxRevives=state.maxRevives||1,reviveCount=state.reviveCount||0;
     label(ctx,'小鱼干用完啦',195,428,30,'#6c4c43','center','bold');
     label(ctx,state.reviveUsed?'再试一次，猫咪等着你':'看完广告恢复 1 条小鱼干',195,474,18,'#9a8076','center');
     if(!state.reviveUsed){
-      label(ctx,'保留当前棋盘 · 每局限一次',195,505,14,'#9a8076','center');
+      label(ctx,maxRevives>1?`保留当前棋盘 · 本关还可复活 ${maxRevives-reviveCount} 次`:'保留当前棋盘 · 每局限一次',195,505,14,'#9a8076','center');
       button(ctx,48,548,294,65,state.reviveAdPending?'广告加载中…':'看广告继续',state.reviveAdPending?'#e5d6f6':'#bde5d3');
       button(ctx,48,635,140,58,'重试本关','#fffdf8');
       button(ctx,202,635,140,58,'返回首页','#fffdf8');

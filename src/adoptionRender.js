@@ -82,15 +82,16 @@ function renderAdoption(ctx, state, assets, ui) {
     CATS.forEach((cat, index) => {
       const x = 24 + index % 2 * 176, y = 132 + Math.floor(index / 2) * 145;
       const claimed = adoption.claimed.includes(index), ready = adoption.completed >= cat.level;
-      round(ctx, x, y, 166, 132, 19, claimed || ready ? cat.color : '#ece7df');
-      ctx.save(); ctx.globalAlpha = ready ? 1 : .3; draw(index, x + 3, y + 6, 83, 111, 0); ctx.restore();
+      const isTrial = Boolean(state.catTrial?.id === index && state.catTrial.remaining > 0 && !claimed);
+      round(ctx, x, y, 166, 132, 19, claimed || ready || isTrial ? cat.color : '#ece7df');
+      ctx.save(); ctx.globalAlpha = ready || isTrial ? 1 : .3; draw(index, x + 3, y + 6, 83, 111, 0); ctx.restore();
       label(ctx, cat.name, x + 124, y + 34, 20, '#6c4c43', 'center', 'bold');
       label(ctx, `${cat.level}关`, x + 124, y + 58, 13, '#80685e', 'center');
       round(ctx, x + 86, y + 77, 72, 33, 13, ready && !claimed ? '#ffa68f' : '#fffaf3');
-      label(ctx, claimed ? adoption.selected === index ? '陪伴中' : '换上它' : ready ? '领取' : '未解锁', x + 122, y + 99, 14, ready && !claimed ? '#fff' : '#80513f', 'center', 'bold');
+      label(ctx, claimed ? adoption.selected === index ? '陪伴中' : '换上它' : ready ? '领取' : (isTrial ? `试用${state.catTrial.remaining}局` : '未解锁'), x + 122, y + 99, 14, ready && !claimed ? '#fff' : '#80513f', 'center', 'bold');
     });
     button(ctx, 45, 735, 300, 49, '让小墨陪伴','#fffdf8');
-    label(ctx, '轻点已领养的猫咪，切换首页伙伴', 195, 816, 14, '#8b6e60', 'center');
+    label(ctx, state.collectionMessage || '轻点已领养的猫咪，切换首页伙伴', 195, 816, 14, '#8b6e60', 'center');
     return true;
   }
   if (state.screen === 'adoptionReward') {

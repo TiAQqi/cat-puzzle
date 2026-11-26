@@ -1,4 +1,4 @@
-const { pendingCat } = require('./adoption');
+const { pendingCat, activeCat } = require('./adoption');
 const { drawAdoptedCat } = require('./adoptionRender');
 const { companionPose } = require('./catCompanion');
 const { drawDailyDecoration } = require('./dailyCalendar');
@@ -47,9 +47,10 @@ function buttonEars(ctx,x,y,w,outer,inner) {
 function renderHome(ctx,state,assets,ui,height) {
   const {label,round,heroCat}=ui,layout=homeLayout(height);
   const adoption=state.adoption||{selected:-1,claimed:[],completed:0};
+  const selectedCat=activeCat(state);
   const pending=pendingCat(adoption);
   const pose=companionPose(state,Date.now());
-  const box=fitHomeCat(adoption.selected,layout.hero);
+  const box=fitHomeCat(selectedCat,layout.hero);
   if(assets.homeScene){
     // Align the cushion to the companion's feet across different screen heights.
     const sceneHeight=Math.max(height,(box.y+box.h+80)/.56);
@@ -67,7 +68,7 @@ function renderHome(ctx,state,assets,ui,height) {
   }
   if(!assets.homeScene)homeScene(ctx,box,round);
   ctx.save();ctx.translate(195,box.y+box.h);ctx.rotate(pose.rotation);ctx.scale(pose.scaleX,pose.scaleY);ctx.translate(-195,-box.y-box.h);
-  if(!drawAdoptedCat(ctx,assets,adoption.selected,box.x,box.y,box.w,box.h,pose.active?pose.age:Date.now()-(state.homeStartedAt||0),pose.active))heroCat(ctx,195,box.y+box.h*.5,box.w/200,pose.active);
+  if(!drawAdoptedCat(ctx,assets,selectedCat,box.x,box.y,box.w,box.h,pose.active?pose.age:Date.now()-(state.homeStartedAt||0),pose.active))heroCat(ctx,195,box.y+box.h*.5,box.w/200,pose.active);
   ctx.restore();
   if(assets.skin)assets.skin.decoration(ctx,assets.art,state.dailyDecoration,306,layout.nameY-35,32);
   else drawDailyDecoration(ctx,state.dailyDecoration,306,layout.nameY-35,32);

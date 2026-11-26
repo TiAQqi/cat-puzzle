@@ -12,6 +12,16 @@ function restoreAdoption(save) {
     .filter(index => Number.isInteger(index) && CATS[index] && CATS[index].level <= completed))];
   return { completed, claimed, selected: claimed.includes(save.adoption?.selected) ? save.adoption.selected : -1 };
 }
+function restoreTrial(save) {
+  const trial = save?.catTrial;
+  if (!trial || !Number.isInteger(trial.id) || !CATS[trial.id] || !Number.isFinite(trial.remaining) || trial.remaining <= 0) return null;
+  return { id: trial.id, remaining: Math.floor(trial.remaining) };
+}
+function activeCat(state) {
+  const trial = state?.catTrial;
+  if (trial && Number.isInteger(trial.id) && CATS[trial.id] && trial.remaining > 0) return trial.id;
+  return state?.adoption?.selected ?? -1;
+}
 function pendingCat(adoption) {
   return CATS.findIndex((cat, index) => cat.level <= adoption.completed && !adoption.claimed.includes(index));
 }
@@ -25,4 +35,4 @@ function selectCat(adoption, index) {
   adoption.selected = index;
   return true;
 }
-module.exports = { CATS, restoreAdoption, pendingCat, claimCat, selectCat };
+module.exports = { CATS, restoreAdoption, restoreTrial, activeCat, pendingCat, claimCat, selectCat };

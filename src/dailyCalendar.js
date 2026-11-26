@@ -17,10 +17,19 @@ function monthDays(month) {
   return Array.from({length:count},(_,i)=>({key:`${month}-${String(i+1).padStart(2,'0')}`,day:i+1,
     x:34+(i+offset)%7*46,y:240+Math.floor((i+offset)/7)*44}));
 }
+function calendarPlayMode(state) {
+  const selected = state?.calendarDate || state?.calendarToday;
+  const today = state?.calendarToday;
+  const done = Boolean(state?.dailyRecords?.[selected]);
+  if (selected && today && selected < today && !done) return 'makeup';
+  if (selected === today && done) return 'result';
+  return 'play';
+}
 function calendarAction(x,y,state) {
   if(y<100&&x<75)return 'back';
   if(y>=150&&y<=194){if(x>=34&&x<=84)return 'previous';if(x>=306&&x<=356)return 'next';}
-  if(y>=710&&y<=774&&x>=42&&x<=348)return 'play';
+  if(y>=710&&y<=774&&x>=42&&x<=348)return calendarPlayMode(state)==='makeup'?'makeup':'play';
+  if(y>=786&&y<=832&&x>=70&&x<=320&&state?.calendarDate===state?.calendarToday&&state?.dailyRecords?.[state.calendarToday])return 'retryToday';
   if(y>=612&&y<=676)for(let i=0;i<3;i++)if(x>=34+i*110&&x<136+i*110)return {reward:i};
   return monthDays(state.calendarMonth).find(day=>x>=day.x&&x<day.x+44&&y>=day.y&&y<day.y+44&&day.key<=state.calendarToday)?.key||null;
 }
@@ -67,7 +76,13 @@ function renderDailyCalendar(ctx,state,{round,label,button,formatTime}) {
     label(ctx,reward.name,x+51,636,15,unlocked?'#80513f':'#aa9c91','center');
     label(ctx,unlocked?(state.dailyDecoration===i?'已佩戴':'已解锁'):`${count}/${reward.days} 天`,x+51,660,13,'#95796b','center');
   });
-  button(ctx,42,710,306,64,records[today]?'查看今日成绩':'开始今日挑战','#f49c81','#fffdf8');
-  label(ctx,'漏一天也没关系，印章和奖励都会留下',195,807,14,'#9a8076','center');
+  const mode=calendarPlayMode(state);
+  const ctaText=state.dailyAdPending?'广告加载中…':mode==='makeup'?'看广告补打这一天':records[today]?'查看今日成绩':'开始今日挑战';
+  button(ctx,42,710,306,64,ctaText,mode==='makeup'?'#bde5d3':'#f49c81',mode==='makeup'?'#6c4c43':'#fffdf8');
+  if(state.toast)label(ctx,state.toast,195,814,14,'#d8756b','center');
+  else if(selected===today&&records[today]){
+    round(ctx,78,788,234,40,16,'#f5eee5');
+    label(ctx,state.dailyAdPending?'广告加载中…':'看广告重刷今日用时',195,814,14,'#80513f','center','bold');
+  }else label(ctx,'漏一天也没关系，印章和奖励都会留下',195,807,14,'#9a8076','center');
 }
-module.exports={REWARDS,validDate,dailyRecords,shiftMonth,monthDays,calendarAction,paw,drawDailyDecoration,renderDailyCalendar};
+module.exports={REWARDS,validDate,dailyRecords,shiftMonth,monthDays,calendarPlayMode,calendarAction,paw,drawDailyDecoration,renderDailyCalendar};

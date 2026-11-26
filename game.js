@@ -8,15 +8,14 @@ const platform = require('./src/platform');
 const { createMusic } = require('./src/music');
 const { restoreAudio, settingsAction } = require('./src/audioSettings');
 const { migrateSave } = require('./src/saveMigration');
-const { CATS, restoreAdoption, pendingCat, claimCat, selectCat } = require('./src/adoption');
+const { CATS, restoreAdoption, restoreTrial, pendingCat, claimCat, selectCat } = require('./src/adoption');
 const { sharePayload, setupSharing, shareGame, shareImage } = require('./src/sharing');
 const { createLandingLoader } = require('./src/landingLoader');
 const { homeAction } = require('./src/home');
 const { petCompanion } = require('./src/catCompanion');
-const { REWARDS, dailyRecords, shiftMonth, calendarAction } = require('./src/dailyCalendar');
-const { createRewardedHint } = require('./src/rewardedHint');
-const hintAd = createRewardedHint(wx);
-const reviveAd = createRewardedHint(wx, 'adunit-162899a1bc5c8faa');
+const { REWARDS, dailyRecords, shiftMonth, calendarPlayMode, calendarAction } = require('./src/dailyCalendar');
+const { AD_POLICY } = require('./src/adConfig');
+const { createAdManager } = require('./src/adManager');
 
 const canvas = wx.createCanvas();
 const context = canvas.getContext('2d');
@@ -56,20 +55,26 @@ const homeHeight = (height-safeTop-safeBottom)/(width/390);
 const dpr = info.pixelRatio || 1;
 canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
 context.scale(dpr, dpr);
+const adManager = createAdManager(wx, { layout: { width, height, safeBottom } });
+if (wx.onWindowResize) {
+  wx.onWindowResize(res => adManager.resize({ width: res?.windowWidth || width, height: res?.windowHeight || height, safeBottom }));
+}
 const save = platform.readSave();
 if(migrateSave(save))platform.writeSave(save);
 const state = {
   screen: 'opening', unlocked: Math.min(puzzles.length - 1, save.unlocked || 0),
   levelPage: 0, totalLevels: puzzles.length,
-  adoption: restoreAdoption(save), rewardPending: -1, rewardCat: -1, rewardStartedAt: 0,
+  adoption: restoreAdoption(save), catTrial: restoreTrial(save), trialCandidate: -1, collectionMessage: '',
+  rewardPending: -1, rewardCat: -1, rewardStartedAt: 0,
   dailyRecords: dailyRecords(save.dailyTimeV4,dateKey()), dailyDecoration: null,
   haptics: save.haptics !== false, sound: save.sound !== false, settingsOpen: false,
   ...restoreAudio(save),
   daily: false, level: 0, board: puzzles[0], cats: new Set(), marks: new Set(),
   markAnimations: new Map(), eraseAnimations: new Map(),
   placeAnimations: new Map(), hintPreview: null,
-  hintsEnabled: true, hintAdPending: false,
-  reviveUsed: false, reviveAdPending: false,
+  hintsEnabled: true, adPending: false, hintAdPending: false,
+  maxRevives: 1, reviveCount: 0, reviveUsed: false, reviveAdPending: false,
+  dailyAdPending: false,
   clearedRows: new Set(), clearedCols: new Set(), clearFx: null, pendingFinish: false,
   history: [], elapsed: 0, startedAt: 0, errors: 0, error: -1,
   tutorialStep: -1, tutorialMark: -1, tutorialPlace: -1,
@@ -123,17 +128,19 @@ function playReward(index){
 }
 function openCollection(){
   state.screen='collection';
+  state.collectionMessage='';state.trialCandidate=-1;
   const index=pendingCat(state.adoption);
   if(index>=0)loadLanding(index);
 }
 let lastTap = { index: -1, at: 0 }, pendingTap = null;
 function dateKey() { return new Date(Date.now() + 8*3600000).toISOString().slice(0,10); }
-function dailyIndex() { return Math.floor(Date.parse(`${dateKey()}T00:00:00Z`) / 86400000) % puzzles.length; }
+function dailyIndex(key = dateKey()) { return Math.floor(Date.parse(`${key}T00:00:00Z`) / 86400000) % puzzles.length; }
 function recordedDailyTime(key) { return save.dailyTimeV4?.[key] || 0; }
 function openDailyCalendar() {
   state.dailyRecords=dailyRecords(save.dailyTimeV4,dateKey());
   state.calendarToday=dateKey();state.calendarDate=state.calendarToday;
   state.calendarMonth=state.calendarToday.slice(0,7);
+  state.toast='';
   const earliest=Object.keys(state.dailyRecords).sort()[0]?.slice(0,7);
   state.calendarMin=earliest&&earliest<state.calendarMonth?earliest:shiftMonth(state.calendarMonth,-11);
   state.screen='dailyCalendar';
@@ -142,19 +149,24 @@ function persist() {
   save.unlocked = state.unlocked; save.haptics = state.haptics; save.sound = state.sound;
   for(const key of ['musicEnabled','musicVolume','soundVolume','musicSingle','musicMode'])save[key]=state[key];
   save.adoption = state.adoption;
+  save.catTrial = state.catTrial;
   save.dailyDecoration=state.dailyDecoration;
   if (state.screen === 'play') {
     const progress = { level: state.level, cats: [...state.cats], marks: [...state.marks],
-      elapsed: state.pendingFinish ? state.elapsed : Date.now() - state.startedAt, errors: state.errors, reviveUsed: state.reviveUsed };
+      elapsed: state.pendingFinish ? state.elapsed : Date.now() - state.startedAt, errors: state.errors,
+      reviveUsed: state.reviveUsed, reviveCount: state.reviveCount, forceDaily: state.forceDaily === true };
     if (state.daily) save.dailyProgress = { ...progress, date: state.dailyDate };
     else save.progress = progress;
   }
   platform.writeSave(save);
 }
-function start(level, daily = false) {
-  state.dailyDate=daily?dateKey():null;
-  if (daily && recordedDailyTime(dateKey())) {
-    state.daily = true; state.elapsed = recordedDailyTime(dateKey());
+function start(level, daily = false, options = {}) {
+  const targetDate = options.dailyDate || dateKey();
+  const forceDaily = options.forceDaily === true;
+  state.dailyDate=daily?targetDate:null;
+  state.forceDaily=daily?forceDaily:false;
+  if (daily && !forceDaily && recordedDailyTime(targetDate)) {
+    state.daily = true; state.elapsed = recordedDailyTime(targetDate);
     state.rankTime = state.elapsed; state.bestTime=state.elapsed; state.errors = 0;
     state.rewardPending = -1;
     state.screen = 'result'; return;
@@ -162,7 +174,7 @@ function start(level, daily = false) {
   state.daily = daily; state.level = level; state.board = puzzles[level]; state.screen = 'play';
   state.bestTime=daily?0:save.levelTimesV2?.[level]||0;
   const progress = daily
-    ? save.dailyProgress?.date === dateKey() ? save.dailyProgress : null
+    ? save.dailyProgress?.date === targetDate ? save.dailyProgress : null
     : save.progress?.level === level ? save.progress : null;
   state.cats = new Set([...(state.board.givens || []), ...(progress?.cats || [])]);
   state.marks = new Set(progress?.marks || []); state.history = [];
@@ -174,12 +186,16 @@ function start(level, daily = false) {
   state.pendingFinish=false;
   state.elapsed = progress?.elapsed || 0; state.startedAt = Date.now() - state.elapsed;
   state.errors = progress?.errors || 0;
-  state.reviveUsed = progress?.reviveUsed === true;
+  const maxRevives = !daily && level >= AD_POLICY.highDiffReviveStartLevel ? AD_POLICY.highDiffMaxRevives : AD_POLICY.normalMaxRevives;
+  state.maxRevives = maxRevives;
+  state.reviveCount = Number.isInteger(progress?.reviveCount) ? progress.reviveCount : (progress?.reviveUsed ? maxRevives : 0);
+  state.reviveUsed = state.reviveCount >= maxRevives;
   state.error = -1; state.toast = ''; state.settingsOpen = false;
   state.fx = null;
   state.tutorialStep = !daily && level === 0 && !save.tutorialDone && !progress ? 0 : -1;
   state.tutorialPlace = state.board.solution.map((col,row)=>row*state.board.size+col).find(index=>!state.board.givens.includes(index));
   state.tutorialMark = state.board.regions.findIndex((_,index)=>!state.board.givens.includes(index)&&index!==state.tutorialPlace&&index%state.board.size!==state.board.solution[Math.floor(index/state.board.size)]);
+  adManager.onRunStart();
   platform.vibrate(state.haptics);
   if(completed(state.board,state.cats))completeIfSolved();
   else if(state.errors>=3)lose();
@@ -210,7 +226,11 @@ function finish() {
   if (state.daily) {
     const key = state.dailyDate || dateKey();
     save.dailyTimeV4 ||= {};
-    if (!save.dailyTimeV4[key]) { save.dailyTimeV4[key] = state.elapsed; platform.publishTime(key, state.elapsed); }
+    const previous = save.dailyTimeV4[key];
+    if (!previous || state.elapsed < previous) {
+      save.dailyTimeV4[key] = state.elapsed;
+      if (key === dateKey()) platform.publishTime(key, state.elapsed);
+    }
     state.dailyRecords=dailyRecords(save.dailyTimeV4,dateKey());
     save.dailyProgress = null;
   } else {
@@ -221,6 +241,10 @@ function finish() {
     state.adoption.completed = Math.max(state.adoption.completed, state.level + 1);
     save.progress = null;
   }
+  if (state.catTrial && state.catTrial.remaining > 0) {
+    state.catTrial = state.catTrial.remaining > 1 ? { id: state.catTrial.id, remaining: state.catTrial.remaining - 1 } : null;
+  }
+  adManager.onLevelWin({ daily: state.daily });
   state.rewardPending = state.daily ? -1 : pendingCat(state.adoption);
   persist();
 }
@@ -267,13 +291,13 @@ function mark(index) {
   persist();
 }
 function hint() {
-  if(!state.hintsEnabled||state.hintAdPending)return;
+  if(!state.hintsEnabled||state.hintAdPending||state.adPending)return;
   if(state.pendingFinish||state.errors>=3)return;
   clearTimeout(pendingTap);pendingTap=null;lastTap.index=-1;
   if(!state.hintPreview){
-    state.hintAdPending=true;state.toast='广告加载中，请稍候';
-    hintAd.show(result=>{
-      state.hintAdPending=false;
+    state.hintAdPending=true;state.adPending=true;state.toast='广告加载中，请稍候';
+    adManager.showRewarded('hint',result=>{
+      state.hintAdPending=false;state.adPending=false;
       if(result==='completed'){
         const step=explainHint(state.board,state.cats,state.marks);
         const missing=state.board.solution.map((col,row)=>row*state.board.size+col).find(index=>!state.cats.has(index));
@@ -301,16 +325,58 @@ function lose() {
   if(state.daily)save.dailyProgress=null;else save.progress=null;platform.writeSave(save);platform.sound(state.sound,'lose');platform.vibrate(state.haptics,'heavy');
 }
 function revive() {
-  if(state.screen!=='fail'||state.reviveUsed||state.reviveAdPending)return;
-  state.reviveAdPending=true;state.toast='广告加载中，请稍候';
-  reviveAd.show(result=>{
-    state.reviveAdPending=false;
+  if(state.screen!=='fail'||state.reviveUsed||state.reviveAdPending||state.adPending)return;
+  state.reviveAdPending=true;state.adPending=true;state.toast='广告加载中，请稍候';
+  adManager.showRewarded('revive',result=>{
+    state.reviveAdPending=false;state.adPending=false;
     if(result!=='completed'){
       state.toast=result==='cancelled'?'完整看完广告才能继续挑战':'广告暂时无法播放，请稍后重试';
       return;
     }
-    state.reviveUsed=true;state.errors=2;state.error=-1;state.fx=null;state.toast='已恢复 1 条小鱼干';
+    state.reviveCount=(state.reviveCount||0)+1;
+    state.reviveUsed=state.reviveCount>=(state.maxRevives||1);
+    state.errors=2;state.error=-1;state.fx=null;state.toast='已恢复 1 条小鱼干';
     state.screen='play';state.startedAt=Date.now()-state.elapsed;
+    platform.vibrate(state.haptics);persist();
+  });
+}
+function dailyMakeup(dateStr) {
+  if(!dateStr||state.dailyAdPending||state.adPending)return;
+  state.dailyAdPending=true;state.adPending=true;state.toast='广告加载中，请稍候';
+  adManager.showRewarded('dailyMakeup',result=>{
+    state.dailyAdPending=false;state.adPending=false;
+    if(result!=='completed'){
+      state.toast=result==='cancelled'?'完整看完广告才能补打这一天':'广告暂时无法播放，请稍后重试';
+      return;
+    }
+    state.toast='';start(dailyIndex(dateStr),true,{dailyDate:dateStr});
+  });
+}
+function dailyRetry() {
+  if(state.dailyAdPending||state.adPending)return;
+  const today=dateKey();
+  state.dailyAdPending=true;state.adPending=true;state.toast='广告加载中，请稍候';
+  adManager.showRewarded('dailyRetry',result=>{
+    state.dailyAdPending=false;state.adPending=false;
+    if(result!=='completed'){
+      state.toast=result==='cancelled'?'完整看完广告才能重刷今日用时':'广告暂时无法播放，请稍后重试';
+      return;
+    }
+    state.toast='';save.dailyProgress=null;
+    start(dailyIndex(today),true,{dailyDate:today,forceDaily:true});
+  });
+}
+function tryCat(index) {
+  if(!CATS[index]||state.adPending)return;
+  state.adPending=true;state.collectionMessage='广告加载中，请稍候';
+  adManager.showRewarded('catTrial',result=>{
+    state.adPending=false;
+    if(result!=='completed'){
+      state.collectionMessage=result==='cancelled'?'完整看完广告才能试用新伙伴':'广告暂时无法播放，请稍后重试';
+      return;
+    }
+    state.catTrial={id:index,remaining:AD_POLICY.trialGames};
+    state.collectionMessage=`已开启 ${CATS[index].name} 试用（${AD_POLICY.trialGames} 局）`;
     platform.vibrate(state.haptics);persist();
   });
 }
@@ -321,7 +387,7 @@ function showRank() {
 }
 function tap(x,y) {
   if(assets.materialRequired&&!assets.skin){if(assets.uiError)loadUiTheme();return;}
-  if(state.hintAdPending||state.reviveAdPending)return;
+  if(state.adPending||state.hintAdPending||state.reviveAdPending||state.dailyAdPending)return;
   if(state.screen==='opening') {
     state.screen='home';state.homeStartedAt=Date.now();return;
   } else if(state.screen==='home') {
@@ -338,24 +404,33 @@ function tap(x,y) {
   } else if(state.screen==='dailyCalendar') {
     const action=calendarAction(x,y,state);
     if(action==='back'){state.screen='home';state.homeStartedAt=Date.now();}
+    else if(action==='makeup')dailyMakeup(state.calendarDate);
+    else if(action==='retryToday')dailyRetry();
     else if(action==='play')start(dailyIndex(),true);
     else if(action==='previous'||action==='next'){
       const month=shiftMonth(state.calendarMonth,action==='previous'?-1:1);
       if(month>=state.calendarMin&&month<=state.calendarToday.slice(0,7)){
         state.calendarMonth=month;state.calendarDate=month===state.calendarToday.slice(0,7)?state.calendarToday:`${month}-01`;
+        state.toast='';
       }
     }else if(typeof action==='object'&&action&&Object.keys(state.dailyRecords).length>=REWARDS[action.reward].days){
       state.dailyDecoration=state.dailyDecoration===action.reward?null:action.reward;persist();
-    }else if(typeof action==='string'&&/^\d{4}-/.test(action))state.calendarDate=action;
+    }else if(typeof action==='string'&&/^\d{4}-/.test(action)){state.calendarDate=action;state.toast='';}
   } else if(state.screen==='collection') {
-    if(assets.art?.['collection-shell']){assets.skin.collectionTap(x,y,state,{persist,receiveCat});return;}
+    if(assets.art?.['collection-shell']){assets.skin.collectionTap(x,y,state,{persist,receiveCat,tryCat});return;}
     if(y<90&&x<75){state.screen='home';state.homeStartedAt=Date.now();return;}
-    if(y>735&&y<784&&x>45&&x<345){selectCat(state.adoption,-1);persist();state.screen='home';state.homeStartedAt=Date.now();return;}
+    if(y>735&&y<784&&x>45&&x<345){state.catTrial=null;state.trialCandidate=-1;selectCat(state.adoption,-1);persist();state.screen='home';state.homeStartedAt=Date.now();return;}
     const col=Math.floor((x-24)/176),row=Math.floor((y-132)/145),index=row*2+col;
     if(col<0||col>1||row<0||row>3||x>24+col*176+166||y>132+row*145+132)return;
     if(state.adoption.claimed.includes(index)){
+      state.catTrial=null;state.trialCandidate=-1;
       selectCat(state.adoption,index);persist();state.screen='home';state.homeStartedAt=Date.now();
-    }else receiveCat(index);
+    }else if(state.adoption.completed>=CATS[index].level){
+      state.catTrial=null;state.trialCandidate=-1;receiveCat(index);
+    }else{
+      if(state.trialCandidate===index){state.trialCandidate=-1;tryCat(index);}
+      else{state.trialCandidate=index;state.collectionMessage=`完成第 ${CATS[index].level} 关解锁 · 再点可看广告试用 3 局`;}
+    }
   } else if(state.screen==='adoptionReward') {
     if(y>625&&y<687&&x>48&&x<342){state.screen='home';state.homeStartedAt=Date.now();}
     else if(y>710&&y<763&&x>48&&x<342)share();
@@ -405,14 +480,27 @@ function tap(x,y) {
     if(y>controlsY&&y<controlsY+92){if(x<130)undo();else if(x<250){if(state.hintsEnabled)hint();}else state.settingsOpen=true;}
   } else if(state.screen==='result') {
     if(state.daily&&y>=738&&y<=794&&x>=48&&x<=342){openDailyCalendar();return;}
-    if(y>=548&&y<618&&x>=48&&x<342){if(state.daily)showRank();else if(state.rewardPending>=0)receiveCat(state.rewardPending);else if(state.level+1<puzzles.length)start(state.level+1);else state.screen='home';}
-    else if(y>=638&&y<708&&x>=48&&x<188)state.screen='home';
+    if(y>=548&&y<618&&x>=48&&x<342){
+      if(state.daily)showRank();
+      else if(state.rewardPending>=0)receiveCat(state.rewardPending);
+      else if(state.level+1<puzzles.length){
+        start(state.level+1);
+        adManager.maybeShowInterstitial({completedLevels:state.unlocked,hasPendingReward:false,daily:false});
+      }else{
+        state.screen='home';state.homeStartedAt=Date.now();
+        adManager.maybeShowInterstitial({completedLevels:state.unlocked,hasPendingReward:false,daily:false});
+      }
+    }
+    else if(y>=638&&y<708&&x>=48&&x<188){
+      state.screen='home';state.homeStartedAt=Date.now();
+      adManager.maybeShowInterstitial({completedLevels:state.unlocked,hasPendingReward:state.rewardPending>=0,daily:state.daily});
+    }
     else if(y>=638&&y<708&&x>=202&&x<342)share();
   } else if(state.screen==='fail') {
     if(x<48||x>342)return;
-    if(y>=548&&y<613){if(!state.reviveUsed)revive();else start(state.daily?dailyIndex():state.level,state.daily);}
+    if(y>=548&&y<613){if(!state.reviveUsed)revive();else start(state.daily?dailyIndex(state.dailyDate||dateKey()):state.level,state.daily,{dailyDate:state.dailyDate||undefined,forceDaily:state.forceDaily});}
     else if(!state.reviveUsed&&y>=635&&y<693){
-      if(x<188)start(state.daily?dailyIndex():state.level,state.daily);
+      if(x<188)start(state.daily?dailyIndex(state.dailyDate||dateKey()):state.level,state.daily,{dailyDate:state.dailyDate||undefined,forceDaily:state.forceDaily});
       else if(x>=202)state.screen='home';
     }
     else if(state.reviveUsed&&y>=640&&y<698)state.screen='home';
@@ -503,6 +591,7 @@ function frame(){
   if(state.screen==='play'&&state.pendingFinish&&Date.now()-state.finishedAt>=320)finish();
   let shared=null;
   if(state.screen==='rank'&&state.rankReady&&wx.getOpenDataContext){try{shared=wx.getOpenDataContext().canvas;}catch(_){}}
+  adManager.syncScreen({screen:state.screen,daily:state.daily,settingsOpen:state.settingsOpen,adPending:state.adPending||state.hintAdPending||state.reviveAdPending||state.dailyAdPending});
   render(context,state,width,height,shared,assets,safeTop,safeBottom);
   requestAnimationFrame(frame);
 }
