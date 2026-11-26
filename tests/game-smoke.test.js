@@ -16,7 +16,7 @@ test('game boots and opens the first puzzle with a WeChat canvas', () => {
   assert.doesNotThrow(() => require('../game.js'));
   assert.equal(typeof touchEnd, 'function');
   touchEnd({ changedTouches: [{ clientX: 190, clientY: 400 }] });
-  touchEnd({ changedTouches: [{ clientX: 190, clientY: 590 }] });
+  touchEnd({ changedTouches: [{ clientX: 190, clientY: 651 }] });
   assert.doesNotThrow(() => nextFrame());
   delete global.wx; delete global.requestAnimationFrame;
 });
@@ -30,7 +30,7 @@ test('first level tutorial advances after tapping its highlighted cells', () => 
   global.requestAnimationFrame=fn=>{nextFrame=fn;};
   delete require.cache[require.resolve('../game.js')];require('../game.js');
   const tap=(x,y)=>touchEnd({changedTouches:[{clientX:x,clientY:y}]});
-  tap(190,400);tap(190,590);nextFrame();tap(190,680);
+  tap(190,400);tap(190,651);nextFrame();tap(190,680);
   const place=board.solution.map((col,row)=>row*n+col).find(index=>!board.givens.includes(index));
   const mark=board.regions.findIndex((_,index)=>!board.givens.includes(index)&&index!==place&&index%n!==board.solution[Math.floor(index/n)]);
   const tapCell=index=>tap(left+(index%n+.5)*cell,top+(Math.floor(index/n)+.5)*cell);
@@ -40,16 +40,16 @@ test('first level tutorial advances after tapping its highlighted cells', () => 
   delete global.wx;delete global.requestAnimationFrame;
 });
 
-test('level picker opens level 100 on its fifth page', () => {
+test('level picker opens level 160 on its eighth page', () => {
   const labels=[];
   const drawing=new Proxy({createLinearGradient:()=>({addColorStop(){}}),fillText:text=>labels.push(String(text))},{get(target,key){return target[key]||(()=>{});},set(target,key,value){target[key]=value;return true;}});
   let touchEnd,nextFrame;
-  global.wx={createCanvas:()=>({getContext:()=>drawing}),createImage:()=>({set src(value){}}),getSystemInfoSync:()=>({windowWidth:390,windowHeight:844,pixelRatio:1}),getStorageSync:()=>({unlocked:99,tutorialDone:true}),setStorageSync:()=>{},onTouchEnd:fn=>{touchEnd=fn;},vibrateShort:()=>{},createInnerAudioContext:()=>({stop(){},play(){},set src(value){},set volume(value){}})};
+  global.wx={createCanvas:()=>({getContext:()=>drawing}),createImage:()=>({set src(value){}}),getSystemInfoSync:()=>({windowWidth:390,windowHeight:844,pixelRatio:1}),getStorageSync:()=>({unlocked:159,tutorialDone:true}),setStorageSync:()=>{},onTouchEnd:fn=>{touchEnd=fn;},vibrateShort:()=>{},createInnerAudioContext:()=>({stop(){},play(){},set src(value){},set volume(value){}})};
   global.requestAnimationFrame=fn=>{nextFrame=fn;};
   delete require.cache[require.resolve('../game.js')];require('../game.js');
   const tap=(x,y)=>touchEnd({changedTouches:[{clientX:x,clientY:y}]});
-  tap(190,400);tap(100,750);nextFrame();
-  assert.ok(labels.includes('第 5 / 5 页'));
+  tap(190,400);tap(75,796);nextFrame();
+  assert.ok(labels.includes('第 8 / 8 页'));
   tap(329,431);nextFrame();
   assert.ok(labels.some(label=>/^用时 \d\d:\d\d$/.test(label)));
   assert.equal(labels.filter(label=>/^用时 \d\d:\d\d$/.test(label)).length,1);
@@ -61,15 +61,15 @@ test('home friend rank button opens today’s leaderboard', () => {
   const labels=[],messages=[];
   const drawing=new Proxy({createLinearGradient:()=>({addColorStop(){}}),fillText:text=>labels.push(String(text))},{get(target,key){return target[key]||(()=>{});},set(target,key,value){target[key]=value;return true;}});
   let touchEnd,nextFrame;
-  global.wx={createCanvas:()=>({getContext:()=>drawing}),createImage:()=>({set src(value){}}),getSystemInfoSync:()=>({windowWidth:390,windowHeight:844,pixelRatio:1}),getStorageSync:()=>({puzzleSet:3,tutorialDone:true}),setStorageSync:()=>{},onTouchEnd:fn=>{touchEnd=fn;},vibrateShort:()=>{},createInnerAudioContext:()=>({stop(){},play(){}}),getOpenDataContext:()=>({canvas:{},postMessage:message=>messages.push(message)}),authorize:options=>options.success()};
+  global.wx={createCanvas:()=>({getContext:()=>drawing}),createImage:()=>({set src(value){}}),getSystemInfoSync:()=>({windowWidth:390,windowHeight:844,pixelRatio:1}),getStorageSync:()=>({puzzleSet:4,tutorialDone:true}),setStorageSync:()=>{},onTouchEnd:fn=>{touchEnd=fn;},vibrateShort:()=>{},createInnerAudioContext:()=>({stop(){},play(){}}),getOpenDataContext:()=>({canvas:{},postMessage:message=>messages.push(message)}),authorize:options=>options.success()};
   global.requestAnimationFrame=fn=>{nextFrame=fn;};
   delete require.cache[require.resolve('../game.js')];require('../game.js');
   const tap=(x,y)=>touchEnd({changedTouches:[{clientX:x,clientY:y}]});
   tap(190,400);nextFrame();
   assert.ok(labels.includes('好友榜'));
-  tap(270,748);nextFrame();
+  tap(195,796);nextFrame();
   assert.ok(labels.includes('今日好友榜'));
-  assert.ok(messages.some(message=>message.type==='rank'&&message.key==='daily_time_v3'));
+  assert.ok(messages.some(message=>message.type==='rank'&&message.key==='daily_time_v4'));
   delete global.wx;delete global.requestAnimationFrame;
 });
 
@@ -85,7 +85,7 @@ test('top safe area shifts drawing and touch coordinates together', () => {
   tap(190,20);nextFrame();
   assert.ok(!labels.some(label=>/^用时 \d\d:\d\d$/.test(label)));
   tap(190,50+400*794/844);
-  tap(190,50+590*794/844);nextFrame();
+  tap(190,50+794-224+31);nextFrame();
   assert.ok(labels.some(label=>/^用时 \d\d:\d\d$/.test(label)));
   assert.ok(!labels.includes('第 1 / 100 关'));
   delete global.wx;delete global.requestAnimationFrame;
@@ -100,7 +100,7 @@ test('swiping across cells paints each X and undo removes the whole stroke', () 
   global.requestAnimationFrame=fn=>{nextFrame=fn;};
   delete require.cache[require.resolve('../game.js')];require('../game.js');
   const tap=(x,y)=>touchEnd({changedTouches:[{clientX:x,clientY:y}]});
-  tap(190,400);tap(190,590);nextFrame();
+  tap(190,400);tap(190,651);nextFrame();
   const y=top+(row+.5)*cell,x1=left+cell/2,x2=left+2.5*cell;
   touchStart({touches:[{clientX:x1,clientY:y}]});
   touchMove({touches:[{clientX:x2,clientY:y}]});
@@ -115,13 +115,13 @@ test('swiping from an X erases only crossed Xs and undo restores the stroke',()=
   const board=require('../src/puzzles.js')[0],n=board.size,cell=Math.min(62,332/n),left=(390-cell*n)/2,top=260+(7-n)*14;
   const row=Array.from({length:n},(_,i)=>i).find(i=>![0,1,2].some(col=>board.givens.includes(i*n+col)));
   const first=row*n,last=first+2;
-  let saved={puzzleSet:3,tutorialDone:true,progress:{level:0,cats:[],marks:[first,last]}},touchStart,touchMove,touchEnd,nextFrame;
+  let saved={puzzleSet:4,tutorialDone:true,progress:{level:0,cats:[],marks:[first,last]}},touchStart,touchMove,touchEnd,nextFrame;
   const drawing=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get(target,key){return target[key]||(()=>{});},set(target,key,value){target[key]=value;return true;}});
   global.wx={createCanvas:()=>({getContext:()=>drawing}),createImage:()=>({set src(value){}}),getSystemInfoSync:()=>({windowWidth:390,windowHeight:844,pixelRatio:1}),getStorageSync:()=>saved,setStorageSync:(_key,value)=>{saved=value;},onTouchStart:fn=>{touchStart=fn;},onTouchMove:fn=>{touchMove=fn;},onTouchEnd:fn=>{touchEnd=fn;},vibrateShort:()=>{},createInnerAudioContext:()=>({stop(){},play(){},set src(value){},set volume(value){}})};
   global.requestAnimationFrame=fn=>{nextFrame=fn;};
   delete require.cache[require.resolve('../game.js')];require('../game.js');
   const tap=(x,y)=>touchEnd({changedTouches:[{clientX:x,clientY:y}]});
-  tap(190,400);tap(190,590);nextFrame();
+  tap(190,400);tap(190,651);nextFrame();
   const y=top+(row+.5)*cell,x1=left+cell/2,x2=left+2.5*cell;
   touchStart({touches:[{clientX:x1,clientY:y}]});
   touchMove({touches:[{clientX:x2,clientY:y}]});
@@ -137,14 +137,14 @@ test('finishing a row with a swipe triggers CLEAR sound and overlay',()=>{
   const row=Array.from({length:n},(_,i)=>i).find(i=>!board.givens.some(index=>Math.floor(index/n)===i));
   const cat=row*n+board.solution[row],missing=Array.from({length:n},(_,col)=>row*n+col).find(index=>index!==cat);
   const marks=Array.from({length:n},(_,col)=>row*n+col).filter(index=>index!==cat&&index!==missing);
-  let saved={puzzleSet:3,tutorialDone:true,progress:{level:0,cats:[cat],marks}},touchStart,touchMove,touchEnd,nextFrame;
+  let saved={puzzleSet:4,tutorialDone:true,progress:{level:0,cats:[cat],marks}},touchStart,touchMove,touchEnd,nextFrame;
   const labels=[],sounds=[];
   const drawing=new Proxy({createLinearGradient:()=>({addColorStop(){}}),fillText:text=>labels.push(String(text))},{get(target,key){return target[key]||(()=>{});},set(target,key,value){target[key]=value;return true;}});
   global.wx={createCanvas:()=>({getContext:()=>drawing}),createImage:()=>({set src(value){}}),getSystemInfoSync:()=>({windowWidth:390,windowHeight:844,pixelRatio:1}),getStorageSync:()=>saved,setStorageSync:(_key,value)=>{saved=value;},onTouchStart:fn=>{touchStart=fn;},onTouchMove:fn=>{touchMove=fn;},onTouchEnd:fn=>{touchEnd=fn;},vibrateShort:()=>{},createInnerAudioContext:()=>{const audio={stop(){},play(){this.played=true;}};sounds.push(audio);return audio;}};
   global.requestAnimationFrame=fn=>{nextFrame=fn;};
   delete require.cache[require.resolve('../game.js')];require('../game.js');
   const tap=(x,y)=>touchEnd({changedTouches:[{clientX:x,clientY:y}]});
-  tap(190,400);tap(190,590);nextFrame();
+  tap(190,400);tap(190,651);nextFrame();
   const x=left+(missing%n+.5)*cell,y=top+(row+.5)*cell;
   touchStart({touches:[{clientX:x,clientY:y}]});
   touchMove({touches:[{clientX:x+14,clientY:y}]});
@@ -163,22 +163,22 @@ test('daily completion stores elapsed time without old hint or error penalties',
   const solution=board.solution.map((col,row)=>row*n+col);
   const target=solution.find(index=>!board.givens.includes(index));
   const first=puzzles[0],firstSolution=first.solution.map((col,row)=>row*first.size+col),firstTarget=firstSolution.find(index=>!first.givens.includes(index));
-  let saved={puzzleSet:3,tutorialDone:true,dailyProgress:{date,level,cats:solution.filter(index=>index!==target),marks:[],elapsed:50000,hints:3,errors:2},progress:{level:0,cats:firstSolution.filter(index=>index!==firstTarget),marks:[],elapsed:30000}},touchEnd,nextFrame,upload;
+  let saved={puzzleSet:4,tutorialDone:true,dailyProgress:{date,level,cats:solution.filter(index=>index!==target),marks:[],elapsed:50000,hints:3,errors:2},progress:{level:0,cats:firstSolution.filter(index=>index!==firstTarget),marks:[],elapsed:30000}},touchEnd,nextFrame,upload;
   const labels=[];
   const drawing=new Proxy({createLinearGradient:()=>({addColorStop(){}}),fillText:text=>labels.push(String(text))},{get(object,key){return object[key]||(()=>{});},set(object,key,value){object[key]=value;return true;}});
   global.wx={createCanvas:()=>({getContext:()=>drawing}),createImage:()=>({set src(value){}}),getSystemInfoSync:()=>({windowWidth:390,windowHeight:844,pixelRatio:1}),getStorageSync:()=>saved,setStorageSync:(_key,value)=>{saved=value;},onTouchEnd:fn=>{touchEnd=fn;},vibrateShort:()=>{},createInnerAudioContext:()=>({stop(){},play(){},set src(value){},set volume(value){}}),setUserCloudStorage:options=>{upload=options;}};
   global.requestAnimationFrame=fn=>{nextFrame=fn;};
   delete require.cache[require.resolve('../game.js')];require('../game.js');
   const tap=(x,y)=>touchEnd({changedTouches:[{clientX:x,clientY:y}]});
-  tap(190,400);tap(190,670);nextFrame();
+  tap(190,400);tap(110,728);tap(195,742);nextFrame();
   const x=left+(target%n+.5)*cell,y=top+(Math.floor(target/n)+.5)*cell;
   tap(x,y);tap(x,y);tap(10,90);nextFrame();
-  assert.ok(saved.dailyTimeV3[date]>=50000&&saved.dailyTimeV3[date]<51000);
-  assert.equal(upload.KVDataList[0].key,'daily_time_v3');
-  assert.equal(upload.KVDataList[0].value,`${date}|${saved.dailyTimeV3[date]}`);
+  assert.ok(saved.dailyTimeV4[date]>=50000&&saved.dailyTimeV4[date]<51000);
+  assert.equal(upload.KVDataList[0].key,'daily_time_v4');
+  assert.equal(upload.KVDataList[0].value,`${date}|${saved.dailyTimeV4[date]}`);
   assert.ok(labels.some(label=>label.startsWith('用时 ')));
   assert.ok(!labels.some(label=>label.includes('得分')));
-  tap(190,670);tap(190,590);nextFrame();
+  tap(118,670);tap(190,651);nextFrame();
   const firstCell=Math.min(62,332/first.size),firstLeft=(390-firstCell*first.size)/2,firstTop=260+(7-first.size)*14;
   const fx=firstLeft+(firstTarget%first.size+.5)*firstCell,fy=firstTop+(Math.floor(firstTarget/first.size)+.5)*firstCell;
   tap(fx,fy);tap(fx,fy);tap(10,90);

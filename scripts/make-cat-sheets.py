@@ -5,12 +5,12 @@ import math
 
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'assets'
-WORK=ROOT/'work'
+SOURCES=ROOT/'scripts'/'assets'
 IDLE=Image.open(ASSETS/'cat-idle.png').convert('RGBA')
 HAPPY=Image.open(ASSETS/'cat-happy.png').convert('RGBA')
-BLINK=Image.open(WORK/'cat-blink-source.png').convert('RGBA').resize(IDLE.size,Image.Resampling.LANCZOS)
-EARLY=Image.open(WORK/'cat-early-source.png').convert('RGBA').resize(IDLE.size,Image.Resampling.LANCZOS)
-MID=Image.open(WORK/'cat-mid-source.png').convert('RGBA').resize(IDLE.size,Image.Resampling.LANCZOS)
+BLINK=Image.open(SOURCES/'cat-blink-source.png').convert('RGBA').resize(IDLE.size,Image.Resampling.LANCZOS)
+EARLY=Image.open(SOURCES/'cat-early-source.png').convert('RGBA').resize(IDLE.size,Image.Resampling.LANCZOS)
+MID=Image.open(SOURCES/'cat-mid-source.png').convert('RGBA').resize(IDLE.size,Image.Resampling.LANCZOS)
 FW,FH=256,384
 
 eye_mask=Image.new('L',IDLE.size,0)

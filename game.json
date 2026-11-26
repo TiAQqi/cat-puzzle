@@ -1,5 +1,6 @@
 {
   "deviceOrientation": "portrait",
   "openDataContext": "openDataContext",
-  "showStatusBar": false
+  "showStatusBar": false,
+  "subPackages": [{ "name": "cat-motion", "root": "cat-motion/" }, { "name": "ui-art", "root": "ui-art/" }, { "name": "screen-art", "root": "screen-art/" }]
 }

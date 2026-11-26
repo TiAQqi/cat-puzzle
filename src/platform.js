@@ -10,9 +10,18 @@ function vibrate(enabled, strength = 'light') {
   try { wx.vibrateShort({ type: strength }); } catch (_) { /* device may not support haptics */ }
 }
 const sounds = {};
+let soundVolume = 1;
+function setSoundVolume(value) {
+  if (!Number.isFinite(value)) return;
+  soundVolume = Math.max(0, Math.min(1, value));
+  for (const [key, audio] of Object.entries(sounds)) {
+    try { audio.volume = soundProfiles[key.replace(/-\d+$/, '')].volume * soundVolume; } catch (_) {}
+  }
+}
 const soundProfiles = {
   mark: { volume: .55, interval: 55, variants: 3 },
   tap: { volume: .7, interval: 65, variants: 3 },
+  place: { volume: .68, interval: 75, variants: 3 },
   clear: { volume: .72, interval: 180, variants: 1 },
   wrong: { volume: .65, interval: 150, variants: 1 },
   win: { volume: .78, interval: 500, variants: 1 },
@@ -36,7 +45,7 @@ function sound(enabled, name) {
     const key = `${name}${variant ? `-${variant + 1}` : ''}`;
     if (!sounds[key]) {
       const audio = wx.createInnerAudioContext();
-      audio.src = `audio/${key}.wav`; audio.volume = profile.volume;
+      audio.src = `audio/${key}.wav`; audio.volume = profile.volume * soundVolume;
       if (audio.onError) audio.onError(error => {
         console.warn('音效播放失败', key, error);
         if (sounds[key] === audio) delete sounds[key];
@@ -51,7 +60,7 @@ function sound(enabled, name) {
     nextVariant[name] = (variant + 1) % profile.variants;
   } catch (error) { console.warn('音效播放失败', error); }
 }
-const DAILY_TIME_KEY = 'daily_time_v3';
+const DAILY_TIME_KEY = 'daily_time_v4';
 function publishTime(date, elapsed, complete) {
   if (!wx.setUserCloudStorage) { if (complete) complete(false); return; }
   try {
@@ -62,29 +71,49 @@ function publishTime(date, elapsed, complete) {
     });
   } catch (error) { console.warn('好友用时上传失败', error); if (complete) complete(false); }
 }
+let rankRequest = 0;
 function showFriendRank(date, ownTime, onStatus) {
+  const id = ++rankRequest;
   if (!wx.getOpenDataContext) return false;
   try {
     const context = wx.getOpenDataContext();
+    let finished = false, watchdog;
     const status = (message, kind) => {
-      context.postMessage({ type: 'status', message });
-      if (onStatus) onStatus(kind);
+      if (id !== rankRequest || finished) return;
+      if(kind !== 'loading'){finished=true;clearTimeout(watchdog);}
+      try { context.postMessage({ type: 'status', message }); }
+      catch(error){console.warn('好友榜状态发送失败',error);}
+      if (onStatus) onStatus(kind,message);
     };
+    watchdog=setTimeout(()=>status('好友榜准备超时，请检查网络后重试。','timeout'),30000);
+    if(watchdog?.unref)watchdog.unref();
     status('正在准备好友榜…', 'loading');
     const read = () => {
+      if(id!==rankRequest||finished)return;
+      let uploadTimer;
       const load = () => {
-        context.postMessage({ type: 'rank', key: DAILY_TIME_KEY, date });
-        if (onStatus) onStatus('reading');
+        clearTimeout(uploadTimer);
+        if(id!==rankRequest||finished)return;
+        try {
+          context.postMessage({ type: 'rank', key: DAILY_TIME_KEY, date });
+          finished=true;clearTimeout(watchdog);
+          if (onStatus) onStatus('reading','正在读取好友用时…');
+        }catch(error){console.warn('好友榜请求发送失败',error);status('好友榜暂不可用，请重试。','unsupported');}
       };
-      if (ownTime) publishTime(date, ownTime, load);
+      if (ownTime) {
+        uploadTimer=setTimeout(load,5000);
+        if(uploadTimer?.unref)uploadTimer.unref();
+        publishTime(date, ownTime, load);
+      }
       else load();
     };
     const authorizeFriend = () => {
+      if(id!==rankRequest||finished)return;
       if (!wx.authorize) {
         status('当前环境无法申请微信朋友信息权限，请用微信真机预览。', 'unsupported');
         return;
       }
-      wx.authorize({
+      try { wx.authorize({
         scope: 'scope.WxFriendInteraction',
         success: read,
         fail: error => {
@@ -103,7 +132,7 @@ function showFriendRank(date, ownTime, onStatus) {
             : '请在微信设置中允许使用朋友信息，然后重试。';
           status(`好友授权失败（${code}）\n${instruction}`, devtools ? 'simulator' : 'denied');
         }
-      });
+      }); } catch(error){console.warn('好友授权调用失败',error);status('好友授权暂不可用，请重试。','unsupported');}
     };
     if (wx.requirePrivacyAuthorize) {
       status('正在确认隐私授权…', 'loading');
@@ -131,4 +160,4 @@ function openFriendSettings(onDone) {
     });
   } catch (error) { console.warn('微信设置打开失败', error); if (onDone) onDone(false); }
 }
-module.exports = { readSave, writeSave, vibrate, sound, publishTime, showFriendRank, openFriendSettings };
+module.exports = { readSave, writeSave, vibrate, sound, setSoundVolume, publishTime, showFriendRank, openFriendSettings };

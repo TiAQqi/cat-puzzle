@@ -1,62 +1,18 @@
 const canvas = wx.getSharedCanvas();
 const ctx = canvas.getContext('2d');
+let fontFamily='sans-serif';
+try{if(wx.loadFont)fontFamily=wx.loadFont('ui-art/rounded.ttf')||fontFamily;}catch(error){console.warn('好友榜字体加载失败',error);}
 
-function rounded(x, y, w, h, radius, fill) {
-  ctx.fillStyle = fill;
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.lineTo(x + w - radius, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-  ctx.lineTo(x + w, y + h - radius);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-  ctx.lineTo(x + radius, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-  ctx.lineTo(x, y + radius);
-  ctx.quadraticCurveTo(x, y, x + radius, y);
-  ctx.fill();
+const art={};let lastRows=[],lastMessage=null;
+for(const [key,file] of [['row','rank-row.png'],['stamp','stamp.png']]){
+  if(!wx.createImage)break;
+  try{const image=wx.createImage();image.onload=()=>{art[key]=image;draw(lastRows,lastMessage);};image.src=`ui-art/${file}`;}catch(error){console.warn('好友榜素材加载失败',error);}
 }
-
-// 画一个椭圆（用于爪印）
-function blob(cx, cy, s, x, y, rx, ry, rot) {
-  ctx.save();
-  ctx.translate(cx + x * s, cy + y * s);
-  ctx.rotate(rot || 0);
-  ctx.scale(rx * s, ry * s);
-  ctx.beginPath();
-  ctx.arc(0, 0, 1, 0, Math.PI * 2);
-  ctx.restore();
-  ctx.fill();
-}
-
-// 空状态：居中，无重复标题
-function drawEmpty() {
-  ctx.clearRect(0, 0, 720, 850);
-  ctx.textAlign = 'center';
-
-  // 底部柔光圆
-  ctx.fillStyle = '#fff0df';
-  ctx.beginPath();
-  ctx.arc(360, 330, 170, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 爪印
-  ctx.fillStyle = '#e3b59a';
-  const cx = 360, cy = 345, s = 1.5;
-  blob(cx, cy, s, 0, 18, 50, 40, 0);
-  blob(cx, cy, s, -52, -18, 17, 22, -0.4);
-  blob(cx, cy, s, -19, -46, 17, 23, -0.12);
-  blob(cx, cy, s, 19, -46, 17, 23, 0.12);
-  blob(cx, cy, s, 52, -18, 17, 22, 0.4);
-
-  // 文案
-  ctx.fillStyle = '#6c4c43';
-  ctx.font = 'bold 40px sans-serif';
-  ctx.fillText('今天还没有好友上榜', 360, 600);
-  ctx.fillStyle = '#9b8178';
-  ctx.font = '27px sans-serif';
-  ctx.fillText('完成今日挑战，来抢第一名吧！', 360, 655);
-
-  ctx.textAlign = 'left';
+function drawEmpty(){
+  ctx.clearRect(0,0,720,1120);ctx.textAlign='center';
+  if(art.stamp)ctx.drawImage(art.stamp,270,215,180,180);
+  ctx.fillStyle='#6c4c43';ctx.font=`36px ${fontFamily}`;ctx.fillText('今天还没有好友上榜',360,530);
+  ctx.fillStyle='#9b8178';ctx.font=`27px ${fontFamily}`;ctx.fillText('完成今日挑战，来抢第一名吧！',360,580);ctx.textAlign='left';
 }
 
 function drawContent(rows, message) {
@@ -66,18 +22,18 @@ function drawContent(rows, message) {
     return;
   }
 
-  ctx.clearRect(0, 0, 720, 850);
+  ctx.clearRect(0, 0, 720, 1120);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#57443e';
-  ctx.font = 'bold 38px sans-serif';
+  ctx.font = `42px ${fontFamily}`;
   ctx.fillText('好友完成时间', 36, 58);
-  ctx.font = '23px sans-serif';
+  ctx.font = `28px ${fontFamily}`;
   ctx.fillStyle = '#9b8178';
   ctx.fillText('今日挑战 · 越快越靠前', 36, 96);
 
   // 提示 / 错误信息
   if (message) {
-    ctx.font = '25px sans-serif';
+    ctx.font = `25px ${fontFamily}`;
     let lineNumber = 0;
     for (const paragraph of String(message).split('\n')) {
       let line = '';
@@ -95,37 +51,42 @@ function drawContent(rows, message) {
 
   // 排行榜
   rows.slice(0, 8).forEach((item, index) => {
-    const y = 124 + index * 82;
-    rounded(22, y, 676, 70, 22, index === 0 ? '#fff0db' : '#fffaf5');
+    const y = 124 + index * 120;
+    if(art.row)ctx.drawImage(art.row,22,y,676,676*art.row.height/art.row.width);
     ctx.fillStyle = '#d7916e';
-    ctx.font = 'bold 27px sans-serif';
-    ctx.fillText(String(index + 1), 47, y + 44);
+    ctx.font = `38px ${fontFamily}`;
+    ctx.fillText(String(index + 1), 47, y + 69);
     ctx.fillStyle = '#57443e';
-    ctx.font = '26px sans-serif';
+    ctx.font = `38px ${fontFamily}`;
     const name = (item.nickname || '猫咪朋友').slice(0, 9);
-    ctx.fillText(name, 100, y + 44);
+    ctx.fillText(name, 100, y + 69);
     const secs = Math.floor(item.elapsed / 1000);
     ctx.textAlign = 'right';
     ctx.fillText(
       `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`,
       665,
-      y + 44
+      y + 69
     );
     ctx.textAlign = 'left';
   });
 }
 
 function draw(rows, message) {
+  lastRows=rows;lastMessage=message;
   ctx.save();
   try {
-    ctx.scale((canvas.width || 720) / 720, (canvas.height || 850) / 850);
+    ctx.scale((canvas.width || 720) / 720, (canvas.height || 1120) / 1120);
     drawContent(rows, message);
   } finally {
     ctx.restore();
   }
 }
 
+let requestId = 0, requestTimer = null;
 wx.onMessage(message => {
+  if (message.type !== 'status' && message.type !== 'rank') return;
+  const id = ++requestId;
+  clearTimeout(requestTimer);
   if (message.type === 'status') {
     draw([], message.message);
     return;
@@ -133,10 +94,19 @@ wx.onMessage(message => {
   if (message.type !== 'rank') return;
 
   draw([], '正在读取好友用时…');
+  let settled = false;
+  const finish = action => {
+    if (id !== requestId || settled) return;
+    settled = true; clearTimeout(requestTimer); action();
+  };
+  requestTimer = setTimeout(() => finish(() => draw([], '好友用时读取超时\n请检查网络，点击下方“重试”。')), 10000);
+  if (requestTimer?.unref) requestTimer.unref();
   try {
     wx.getFriendCloudStorage({
       keyList: [message.key],
       success: result => {
+        finish(() => {
+        try {
         const rows = (result.data || [])
           .map(user => {
             const record = (user.KVDataList || []).find(item => item.key === message.key);
@@ -149,8 +119,11 @@ wx.onMessage(message => {
           .filter(item => Number.isFinite(item.elapsed) && item.elapsed > 0)
           .sort((a, b) => a.elapsed - b.elapsed);
         draw(rows, rows.length ? null : '今天还没有好友完成，快邀请朋友来玩吧！');
+        } catch(error) { console.warn('好友榜数据处理失败',error); draw([], '好友数据暂时无法显示，请重试。'); }
+        });
       },
       fail: error => {
+        finish(() => {
         console.warn('好友榜读取失败', error);
         const code = error?.errCode ?? error?.errno ?? '未知';
         draw(
@@ -159,10 +132,11 @@ wx.onMessage(message => {
             ? '好友榜读取失败（1026）\n请在小游戏后台启用“隐私授权弹窗”，\n然后重新预览并同意隐私指引。'
             : `好友榜读取失败（${code}）\n请检查朋友信息授权和平台配置。`
         );
+        });
       }
     });
   } catch (error) {
     console.warn('好友榜读取失败', error);
-    draw([], '好友榜读取失败，请检查开放数据域配置。');
+    finish(() => draw([], '好友榜读取失败，请检查开放数据域配置。'));
   }
 });

@@ -5,6 +5,14 @@
   "packOptions": {
     "ignore": [
       {
+        "value": "assets/cozy-room.jpg",
+        "type": "file"
+      },
+      {
+        "value": "output",
+        "type": "folder"
+      },
+      {
         "value": "work",
         "type": "folder"
       },
@@ -29,7 +37,7 @@
   },
   "setting": {
     "es6": true,
-    "minified": false,
+    "minified": true,
     "postcss": false,
     "compileWorklet": false,
     "uglifyFileName": false,

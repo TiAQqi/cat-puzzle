@@ -13,10 +13,10 @@ test('friend rank waits for authorization and time upload before reading', () =>
   };
   assert.equal(platform.showFriendRank('2026-09-28', 156000, status => statuses.push(status)), true);
   assert.deepEqual(messages.map(message => message.type), ['status']);
-  assert.deepEqual(upload.KVDataList, [{ key: 'daily_time_v3', value: '2026-09-28|156000' }]);
+  assert.deepEqual(upload.KVDataList, [{ key: 'daily_time_v4', value: '2026-09-28|156000' }]);
   upload.success();
   assert.deepEqual(messages.map(message => message.type), ['status', 'rank']);
-  assert.equal(messages[1].key, 'daily_time_v3');
+  assert.equal(messages[1].key, 'daily_time_v4');
   assert.equal(messages[1].date, '2026-09-28');
   assert.deepEqual(statuses, ['loading', 'reading']);
   delete global.wx;
@@ -94,4 +94,15 @@ test('friend rank explains missing privacy declaration without raw platform erro
   assert.match(messages.at(-1).message, /微信朋友关系/);
   assert.doesNotMatch(messages.at(-1).message, /please go to mp/);
   delete global.wx;
+});
+
+
+test('a stalled own-time upload cannot block friend reading and late upload does not duplicate it',()=>{
+  const vm=require('node:vm'),fs=require('node:fs');const timers=new Map(),messages=[];let id=0,upload;
+  const scope={module:{exports:{}},console,setTimeout:(fn,ms)=>{timers.set(++id,{fn,ms});return id;},clearTimeout:id=>timers.delete(id),wx:{getOpenDataContext:()=>({postMessage:message=>messages.push(message)}),authorize:options=>options.success(),setUserCloudStorage:options=>upload=options}};
+  vm.runInNewContext(fs.readFileSync(require.resolve('../src/platform'),'utf8'),scope);
+  scope.module.exports.showFriendRank('2026-10-31',12000);
+  [...timers.values()].find(timer=>timer.ms===5000).fn();upload.success();
+  assert.equal(messages.filter(message=>message.type==='rank').length,1);
+  assert.equal(timers.size,0);
 });

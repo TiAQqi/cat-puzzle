@@ -1,0 +1,790 @@
+yarn run v1.22.22
+$ node --test tests
+TAP version 13
+# Subtest: chapter rewards use completed levels, restore old progress, and cannot be claimed twice
+ok 1 - chapter rewards use completed levels, restore old progress, and cannot be claimed twice
+  ---
+  duration_ms: 2.1587
+  ...
+# Subtest: old players can claim from home, share the new cat, switch companions and reload
+ok 2 - old players can claim from home, share the new cat, switch companions and reload
+  ---
+  duration_ms: 31.3963
+  ...
+# Subtest: home more menu opens settings and dismisses without starting a level
+ok 3 - home more menu opens settings and dismisses without starting a level
+  ---
+  duration_ms: 6.4788
+  ...
+# Subtest: petting the home companion only changes transient feedback, not progress
+ok 4 - petting the home companion only changes transient feedback, not progress
+  ---
+  duration_ms: 5.9036
+  ...
+# Subtest: music autoplays without touch and both settings switch and remember tracks
+ok 5 - music autoplays without touch and both settings switch and remember tracks
+  ---
+  duration_ms: 13.5774
+  ...
+# Subtest: saved mute prevents autoplay and switching tracks stays silent
+ok 6 - saved mute prevents autoplay and switching tracks stays silent
+  ---
+  duration_ms: 7.0232
+  ...
+# Subtest: music and effects settings remain independent and volume and mode survive reload
+ok 7 - music and effects settings remain independent and volume and mode survive reload
+  ---
+  duration_ms: 9.4073
+  ...
+# Subtest: locked cards do nothing and unsupported sharing does not grant rewards
+ok 8 - locked cards do nothing and unsupported sharing does not grant rewards
+  ---
+  duration_ms: 6.1042
+  ...
+# Subtest: finishing chapter 20 offers its cat and chapter reward survives closing the game
+ok 9 - finishing chapter 20 offers its cat and chapter reward survives closing the game
+  ---
+  duration_ms: 17.8748
+  ...
+# Subtest: home and result sharing use distinct titles and do not change progress
+ok 10 - home and result sharing use distinct titles and do not change progress
+  ---
+  duration_ms: 4.816
+  ...
+# Subtest: correct placement plays success cue once; wrong, removed and restored cats do not
+ok 11 - correct placement plays success cue once; wrong, removed and restored cats do not
+  ---
+  duration_ms: 15.2461
+  ...
+# Subtest: line completion gets CLEAR instead of stacking a placement melody
+ok 12 - line completion gets CLEAR instead of stacking a placement melody
+  ---
+  duration_ms: 7.3025
+  ...
+# Subtest: daily calendar reads old records, selects dates, equips earned decorations and restores them
+ok 13 - daily calendar reads old records, selects dates, equips earned decorations and restores them
+  ---
+  duration_ms: 15.2582
+  ...
+# Subtest: challenge completed after midnight stamps its starting date and does not complete the new day
+ok 14 - challenge completed after midnight stamps its starting date and does not complete the new day
+  ---
+  duration_ms: 9.8642
+  ...
+# Subtest: reopening a completed daily challenge shows its saved time without adding another stamp
+ok 15 - reopening a completed daily challenge shows its saved time without adding another stamp
+  ---
+  duration_ms: 6.2179
+  ...
+# Subtest: old muted saves stay muted and invalid volumes fall back or clamp
+ok 16 - old muted saves stay muted and invalid volumes fall back or clamp
+  ---
+  duration_ms: 1.2534
+  ...
+# Subtest: idle loops and celebration holds its last pose
+ok 17 - idle loops and celebration holds its last pose
+  ---
+  duration_ms: 1.1443
+  ...
+# Subtest: settled cats blink and tilt at different times with bounded movement
+ok 18 - settled cats blink and tilt at different times with bounded movement
+  ---
+  duration_ms: 4.3059
+  ...
+# Subtest: idle keeps its chin anchor and crops equal sized heads even during a blink
+ok 19 - idle keeps its chin anchor and crops equal sized heads even during a blink
+  ---
+  duration_ms: 0.3804
+  ...
+# Subtest: cat animation draws a sheet frame and falls back while loading
+ok 20 - cat animation draws a sheet frame and falls back while loading
+  ---
+  duration_ms: 0.3071
+  ...
+# Subtest: sprite sheets match the configured frame grid
+ok 21 - sprite sheets match the configured frame grid
+  ---
+  duration_ms: 1.8063
+  ...
+# Subtest: placing one cat animates only that board cell
+ok 22 - placing one cat animates only that board cell
+  ---
+  duration_ms: 4.1241
+  ...
+# Subtest: pet reaction is throttled, settles and never carries over to a different cat
+ok 23 - pet reaction is throttled, settles and never carries over to a different cat
+  ---
+  duration_ms: 1.4388
+  ...
+# Subtest: cat touch region responds across phone sizes but an open menu consumes the tap
+ok 24 - cat touch region responds across phone sizes but an open menu consumes the tap
+  ---
+  duration_ms: 0.4827
+  ...
+# Subtest: calendar handles leap years, six rows and year boundaries
+ok 25 - calendar handles leap years, six rows and year boundaries
+  ---
+  duration_ms: 2.5025
+  ...
+# Subtest: only valid completed dates count, with no continuity requirement
+ok 26 - only valid completed dates count, with no continuity requirement
+  ---
+  duration_ms: 0.65
+  ...
+# Subtest: date hit testing ignores blank cells and future dates
+ok 27 - date hit testing ignores blank cells and future dates
+  ---
+  duration_ms: 0.3464
+  ...
+# Subtest: all boards can be completed by explanations without reading the answer
+ok 28 - all boards can be completed by explanations without reading the answer
+  ---
+  duration_ms: 410.1701
+  ...
+# Subtest: incorrect player Xs cannot trick the hint into a wrong answer
+ok 29 - incorrect player Xs cannot trick the hint into a wrong answer
+  ---
+  duration_ms: 75.3795
+  ...
+# Subtest: later boards have no single-cell giveaways and increasing deduction scores within each size
+ok 30 - later boards have no single-cell giveaways and increasing deduction scores within each size
+  ---
+  duration_ms: 72.0479
+  ...
+# Subtest: game boots and opens the first puzzle with a WeChat canvas
+ok 31 - game boots and opens the first puzzle with a WeChat canvas
+  ---
+  duration_ms: 29.3143
+  ...
+# Subtest: first level tutorial advances after tapping its highlighted cells
+ok 32 - first level tutorial advances after tapping its highlighted cells
+  ---
+  duration_ms: 4.0153
+  ...
+# Subtest: level picker opens level 160 on its eighth page
+ok 33 - level picker opens level 160 on its eighth page
+  ---
+  duration_ms: 3.9866
+  ...
+# Subtest: home friend rank button opens today’s leaderboard
+ok 34 - home friend rank button opens today’s leaderboard
+  ---
+  duration_ms: 4.9304
+  ...
+# Subtest: top safe area shifts drawing and touch coordinates together
+ok 35 - top safe area shifts drawing and touch coordinates together
+  ---
+  duration_ms: 3.3132
+  ...
+# Subtest: swiping across cells paints each X and undo removes the whole stroke
+ok 36 - swiping across cells paints each X and undo removes the whole stroke
+  ---
+  duration_ms: 4.0233
+  ...
+# Subtest: swiping from an X erases only crossed Xs and undo restores the stroke
+ok 37 - swiping from an X erases only crossed Xs and undo restores the stroke
+  ---
+  duration_ms: 4.4773
+  ...
+# Subtest: finishing a row with a swipe triggers CLEAR sound and overlay
+ok 38 - finishing a row with a swipe triggers CLEAR sound and overlay
+  ---
+  duration_ms: 5.339
+  ...
+# Subtest: daily completion stores elapsed time without old hint or error penalties
+ok 39 - daily completion stores elapsed time without old hint or error penalties
+  ---
+  duration_ms: 4.6226
+  ...
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:40:16)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at node:internal/test_runner/harness:255:12
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:55:14)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:62:16)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:75:16)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:91:16)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:100:17)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:106:16)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:114:20)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:120:16)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:142:16)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:159:18)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:172:14)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:187:14)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# 分享菜单暂不可用 ReferenceError: wx is not defined
+#     at setupSharing (D:\\woooooooooooooooork\\cat-puzzle\\src\\sharing.js:38:5)
+#     at evalmachine.<anonymous>:79:1
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at boot (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:34:6)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\hint-interaction.test.js:202:14)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+# Subtest: hint entry is visible but unsupported ads cannot reveal or apply a hint
+ok 40 - hint entry is visible but unsupported ads cannot reveal or apply a hint
+  ---
+  duration_ms: 31.8594
+  ...
+# Subtest: the lower edge of the illustrated settings button opens settings
+ok 41 - the lower edge of the illustrated settings button opens settings
+  ---
+  duration_ms: 4.478
+  ...
+# Subtest: hint previews without changing the board, then confirms, then can be undone
+ok 42 - hint previews without changing the board, then confirms, then can be undone
+  ---
+  duration_ms: 6.4539
+  ...
+# Subtest: exclusion hint can be cancelled, and one confirmation adds only valid Xs
+ok 43 - exclusion hint can be cancelled, and one confirmation adds only valid Xs
+  ---
+  duration_ms: 7.9161
+  ...
+# Subtest: upgrading archives changed progress but preserves unlocks, settings and early records
+ok 44 - upgrading archives changed progress but preserves unlocks, settings and early records
+  ---
+  duration_ms: 4.9503
+  ...
+# Subtest: completion ends after the short celebration without charging animation time
+ok 45 - completion ends after the short celebration without charging animation time
+  ---
+  duration_ms: 4.9031
+  ...
+# Subtest: only completed ads unlock a hint and repeated taps cannot start another ad
+ok 46 - only completed ads unlock a hint and repeated taps cannot start another ad
+  ---
+  duration_ms: 2.5819
+  ...
+# Subtest: revive ad restores one fish, preserves the board and time, and is limited to once per run
+ok 47 - revive ad restores one fish, preserves the board and time, and is limited to once per run
+  ---
+  duration_ms: 6.0155
+  ...
+# Subtest: unavailable revive ads leave retry and home available without granting a fish
+ok 48 - unavailable revive ads leave retry and home available without granting a fish
+  ---
+  duration_ms: 2.0838
+  ...
+# Subtest: daily challenge has three fish, immediate hint ads, daily revival and daily retry
+ok 49 - daily challenge has three fish, immediate hint ads, daily revival and daily retry
+  ---
+  duration_ms: 4.6745
+  ...
+# Subtest: three actual daily mistakes consume all fish and enter failure
+ok 50 - three actual daily mistakes consume all fish and enter failure
+  ---
+  duration_ms: 760.0554
+  ...
+# Subtest: phone layouts preserve cat proportions, separate controls and leave bottom clearance
+ok 51 - phone layouts preserve cat proportions, separate controls and leave bottom clearance
+  ---
+  duration_ms: 5.5322
+  ...
+# Subtest: open home menu consumes outside taps instead of activating covered buttons
+ok 52 - open home menu consumes outside taps instead of activating covered buttons
+  ---
+  duration_ms: 0.342
+  ...
+# Subtest: illustrated primary button lower edge responds without stealing daily taps
+ok 53 - illustrated primary button lower edge responds without stealing daily taps
+  ---
+  duration_ms: 0.2572
+  ...
+# Subtest: concurrent requests share a package load and each cat image is decoded once
+ok 54 - concurrent requests share a package load and each cat image is decoded once
+  ---
+  duration_ms: 4.0558
+  ...
+# Subtest: failed package and image loads can retry, with no stale completion after timeout
+ok 55 - failed package and image loads can retry, with no stale completion after timeout
+  ---
+  duration_ms: 1.1895
+  ...
+# Subtest: a line clears only when its correct cat and every other X are present
+ok 56 - a line clears only when its correct cat and every other X are present
+  ---
+  duration_ms: 2.1766
+  ...
+# Subtest: two completed lines show the double CLEAR effect
+ok 57 - two completed lines show the double CLEAR effect
+  ---
+  duration_ms: 2.4185
+  ...
+# 背景音乐播放失败 simulated
+# Subtest: music starts on explicit startup, cycles all tracks and reuses one context
+ok 58 - music starts on explicit startup, cycles all tracks and reuses one context
+  ---
+  duration_ms: 2.0496
+  ...
+# Subtest: manual selection fades out then in, single mode repeats and mute cancels a pending switch
+ok 59 - manual selection fades out then in, single mode repeats and mute cancels a pending switch
+  ---
+  duration_ms: 0.4033
+  ...
+# Subtest: mute and background suspend playback and foreground respects mute
+ok 60 - mute and background suspend playback and foreground respects mute
+  ---
+  duration_ms: 0.2339
+  ...
+# Subtest: failed music is disposed and retries on a later interaction
+ok 61 - failed music is disposed and retries on a later interaction
+  ---
+  duration_ms: 0.96
+  ...
+# 好友榜读取失败 { errCode: 1026 }
+# Subtest: open data domain shows only friends with today’s time
+ok 62 - open data domain shows only friends with today’s time
+  ---
+  duration_ms: 4.0495
+  ...
+# Subtest: open data domain explains privacy popup error 1026
+ok 63 - open data domain explains privacy popup error 1026
+  ---
+  duration_ms: 3.5396
+  ...
+# Subtest: friend rank fits a phone-width shared canvas into the card
+ok 64 - friend rank fits a phone-width shared canvas into the card
+  ---
+  duration_ms: 16.6152
+  ...
+# Subtest: open data timeout ends loading and stale callbacks cannot overwrite a retry
+ok 65 - open data timeout ends loading and stale callbacks cannot overwrite a retry
+  ---
+  duration_ms: 1.8823
+  ...
+# 开场素材加载失败，使用简洁开场 opening-background.jpg unavailable
+# 开场素材初始化失败，使用简洁开场 opening-background.jpg Error: unavailable
+#     at Object.createImage (D:\\woooooooooooooooork\\cat-puzzle\\tests\\opening.test.js:10:45)
+#     at loadOpeningAssets (D:\\woooooooooooooooork\\cat-puzzle\\src\\opening.js:12:23)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\opening.test.js:10:3)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at node:internal/test_runner/harness:255:12
+#     at node:internal/process/task_queues:140:7
+#     at AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+#     at AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+# 开场素材初始化失败，使用简洁开场 opening-thumb.png Error: unavailable
+#     at Object.createImage (D:\\woooooooooooooooork\\cat-puzzle\\tests\\opening.test.js:10:45)
+#     at loadOpeningAssets (D:\\woooooooooooooooork\\cat-puzzle\\src\\opening.js:12:23)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\opening.test.js:10:3)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at node:internal/test_runner/harness:255:12
+#     at node:internal/process/task_queues:140:7
+#     at AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+#     at AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+# Subtest: opening artwork loads directly from the main package and failures keep the fallback usable
+ok 66 - opening artwork loads directly from the main package and failures keep the fallback usable
+  ---
+  duration_ms: 4.9642
+  ...
+# Subtest: full bleed artwork covers different screens while its sentence and track stay inside safe bounds
+ok 67 - full bleed artwork covers different screens while its sentence and track stay inside safe bounds
+  ---
+  duration_ms: 0.3153
+  ...
+# Subtest: loaded design has no duplicate sentence, zero progress has no fill, and errors offer retry
+ok 68 - loaded design has no duplicate sentence, zero progress has no fill, and errors offer retry
+  ---
+  duration_ms: 0.5566
+  ...
+# Subtest: orange lands once, compresses, rebounds, smiles and settles without restarting
+ok 69 - orange lands once, compresses, rebounds, smiles and settles without restarting
+  ---
+  duration_ms: 1.6612
+  ...
+# Subtest: every landing frame anchors its feet to the same location and never rotates the sprite
+ok 70 - every landing frame anchors its feet to the same location and never rotates the sprite
+  ---
+  duration_ms: 0.4311
+  ...
+# Subtest: missing landing atlas falls back without hiding the cat or rotating it
+ok 71 - missing landing atlas falls back without hiding the cat or rotating it
+  ---
+  duration_ms: 0.3375
+  ...
+# Subtest: all eight companions use their own articulated atlas and fixed foot anchors
+ok 72 - all eight companions use their own articulated atlas and fixed foot anchors
+  ---
+  duration_ms: 1.2333
+  ...
+# Subtest: success feedback is short, clipped to its own cell and never replays for old cats
+ok 73 - success feedback is short, clipped to its own cell and never replays for old cats
+  ---
+  duration_ms: 1.8149
+  ...
+# 小游戏隐私授权失败 { errCode: 2001 }
+# 小游戏隐私授权失败 { errCode: 1026, errMsg: 'please go to mp open official popup' }
+# 微信朋友信息授权失败 { errCode: 2001, errMsg: 'authorize:fail auth denied' }
+# 微信朋友信息授权失败 {
+#   errCode: 1026,
+#   errMsg: 'authorize:fail please go to mp to announce your privacy usage'
+# }
+# Subtest: friend rank waits for authorization and time upload before reading
+ok 74 - friend rank waits for authorization and time upload before reading
+  ---
+  duration_ms: 2.2708
+  ...
+# Subtest: friend rank confirms privacy before requesting friend access
+ok 75 - friend rank confirms privacy before requesting friend access
+  ---
+  duration_ms: 0.337
+  ...
+# Subtest: friend rank does not read data after privacy refusal
+ok 76 - friend rank does not read data after privacy refusal
+  ---
+  duration_ms: 2.106
+  ...
+# Subtest: privacy popup configuration error is distinguished from user refusal
+ok 77 - privacy popup configuration error is distinguished from user refusal
+  ---
+  duration_ms: 0.5107
+  ...
+# Subtest: friend rank reports denied relationship permission
+ok 78 - friend rank reports denied relationship permission
+  ---
+  duration_ms: 0.5179
+  ...
+# Subtest: friend rank explains missing privacy declaration without raw platform error
+ok 79 - friend rank explains missing privacy declaration without raw platform error
+  ---
+  duration_ms: 0.3262
+  ...
+# Subtest: a stalled own-time upload cannot block friend reading and late upload does not duplicate it
+ok 80 - a stalled own-time upload cannot block friend reading and late upload does not duplicate it
+  ---
+  duration_ms: 2.782
+  ...
+# Subtest: every size includes both occupied and empty centres, without a guaranteed cat cell
+ok 81 - every size includes both occupied and empty centres, without a guaranteed cat cell
+  ---
+  duration_ms: 1.8495
+  ...
+# Subtest: 160 progressive boards have a unique solution and blank late starts
+ok 82 - 160 progressive boards have a unique solution and blank late starts
+  ---
+  duration_ms: 80.0227
+  ...
+# 设计素材加载失败 collection-shell.png simulated missing design image
+# Subtest: reference artwork is packaged and draws only image surfaces at original aspect ratios
+ok 83 - reference artwork is packaged and draws only image surfaces at original aspect ratios
+  ---
+  duration_ms: 13.3474
+  ...
+# Subtest: collection has sixteen slots, real unlocks, and functional filters and card actions
+ok 84 - collection has sixteen slots, real unlocks, and functional filters and card actions
+  ---
+  duration_ms: 1.2838
+  ...
+# Subtest: settings image coordinates select the intended independent controls
+ok 85 - settings image coordinates select the intended independent controls
+  ---
+  duration_ms: 0.3132
+  ...
+# Subtest: shuffle never repeats the same track and legacy single saves migrate
+ok 86 - shuffle never repeats the same track and legacy single saves migrate
+  ---
+  duration_ms: 0.6314
+  ...
+# Subtest: design package failure cannot activate partially loaded UI and can be retried
+ok 87 - design package failure cannot activate partially loaded UI and can be retried
+  ---
+  duration_ms: 2.2641
+  ...
+# Subtest: loaded reference settings update audio, mode, volume and track through real touch dispatch
+ok 88 - loaded reference settings update audio, mode, volume and track through real touch dispatch
+  ---
+  duration_ms: 41.6064
+  ...
+# Subtest: home background covers the safe area before content is shifted
+ok 89 - home background covers the safe area before content is shifted
+  ---
+  duration_ms: 3.6006
+  ...
+# 激励视频广告显示失败 Error: load failed
+#     at Object.load (D:\\woooooooooooooooork\\cat-puzzle\\tests\\rewarded-hint.test.js:28:91)
+#     at Object.show (D:\\woooooooooooooooork\\cat-puzzle\\src\\rewardedHint.js:33:25)
+#     at async TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\rewarded-hint.test.js:29:3)
+#     at async Test.run (node:internal/test_runner/test:797:9)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+# 激励视频广告显示失败 Error: load failed
+#     at Object.load (D:\\woooooooooooooooork\\cat-puzzle\\tests\\rewarded-hint.test.js:28:91)
+#     at Object.show (D:\\woooooooooooooooork\\cat-puzzle\\src\\rewardedHint.js:33:25)
+#     at async TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\rewarded-hint.test.js:31:3)
+#     at async Test.run (node:internal/test_runner/test:797:9)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+# 激励视频广告错误 Error: ad error
+#     at Object.error (D:\\woooooooooooooooork\\cat-puzzle\\tests\\rewarded-hint.test.js:12:65)
+#     at TestContext.<anonymous> (D:\\woooooooooooooooork\\cat-puzzle\\tests\\rewarded-hint.test.js:39:8)
+#     at async Test.run (node:internal/test_runner/test:797:9)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+# Subtest: show retries through load and grants exactly once only after completion
+ok 90 - show retries through load and grants exactly once only after completion
+  ---
+  duration_ms: 1.8023
+  ...
+# Subtest: load failure releases the request without granting a hint and allows another attempt
+ok 91 - load failure releases the request without granting a hint and allows another attempt
+  ---
+  duration_ms: 2.2077
+  ...
+# Subtest: playback error never grants a reward even if a close event follows
+ok 92 - playback error never grants a reward even if a close event follows
+  ---
+  duration_ms: 0.3437
+  ...
+# Subtest: v4 archives replaced boards and daily progress without losing unlocks or old results
+ok 93 - v4 archives replaced boards and daily progress without losing unlocks or old results
+  ---
+  duration_ms: 1.5993
+  ...
+# Subtest: reaching level 100 without completing it does not unlock level 101
+ok 94 - reaching level 100 without completing it does not unlock level 101
+  ---
+  duration_ms: 0.2269
+  ...
+# Subtest: v4 preserves unfinished unchanged levels at both chapter boundaries
+ok 95 - v4 preserves unfinished unchanged levels at both chapter boundaries
+  ---
+  duration_ms: 0.1943
+  ...
+# Subtest: unavailable or throwing share API returns false without claiming success
+ok 96 - unavailable or throwing share API returns false without claiming success
+  ---
+  duration_ms: 6.8491
+  ...
+# Subtest: menu payload is resolved at click time, not captured at launch
+ok 97 - menu payload is resolved at click time, not captured at launch
+  ---
+  duration_ms: 2.3714
+  ...
+# Subtest: share card gracefully falls back when image export fails
+ok 98 - share card gracefully falls back when image export fails
+  ---
+  duration_ms: 1.0047
+  ...
+# 音效播放失败 clear { errMsg: 'simulated loading failure' }
+# Subtest: effect volume updates active contexts and applies to newly created variants
+ok 99 - effect volume updates active contexts and applies to newly created variants
+  ---
+  duration_ms: 2.8474
+  ...
+# Subtest: rapid action sounds are bounded and alternate without cutting the previous note
+ok 100 - rapid action sounds are bounded and alternate without cutting the previous note
+  ---
+  duration_ms: 1.5128
+  ...
+# Subtest: result cues stop existing sounds and disabling audio stops the result immediately
+ok 101 - result cues stop existing sounds and disabling audio stops the result immediately
+  ---
+  duration_ms: 1.3886
+  ...
+# Subtest: an audio load failure can recover on a subsequent interaction
+ok 102 - an audio load failure can recover on a subsequent interaction
+  ---
+  duration_ms: 6.0835
+  ...
+# Subtest: placement cue respects mute and rapid repeats rotate through bounded variants
+ok 103 - placement cue respects mute and rapid repeats rotate through bounded variants
+  ---
+  duration_ms: 1.4154
+  ...
+# Subtest: secondary page scaling and touch coordinates use the same uniform viewport
+ok 104 - secondary page scaling and touch coordinates use the same uniform viewport
+  ---
+  duration_ms: 1.334
+  ...
+# Subtest: every static asset keeps its source aspect ratio on actual page renders
+ok 105 - every static asset keeps its source aspect ratio on actual page renders
+  ---
+  duration_ms: 12.3076
+  ...
+# Subtest: ordinary image buttons keep proportions and remain inside their touch boxes
+ok 106 - ordinary image buttons keep proportions and remain inside their touch boxes
+  ---
+  duration_ms: 9.7167
+  ...
+# Subtest: dynamic labels shrink uniformly instead of compressing glyph widths
+ok 107 - dynamic labels shrink uniformly instead of compressing glyph widths
+  ---
+  duration_ms: 0.2755
+  ...
+# Subtest: loaded game places a cat at the scaled board position with notch and bottom insets
+ok 108 - loaded game places a cat at the scaled board position with notch and bottom insets
+  ---
+  duration_ms: 27.1363
+  ...
+# 界面图片加载失败 background.jpg test failure
+# 界面素材分包暂不可用 simulated unavailable
+# Subtest: skin and its dependencies load with the mini-game JS-only module resolver
+ok 109 - skin and its dependencies load with the mini-game JS-only module resolver
+  ---
+  duration_ms: 19.2771
+  ...
+# Subtest: all material files are packaged with font licensing
+ok 110 - all material files are packaged with font licensing
+  ---
+  duration_ms: 3.7682
+  ...
+# Subtest: fixed button wording is included in its artwork, not drawn as text
+ok 111 - fixed button wording is included in its artwork, not drawn as text
+  ---
+  duration_ms: 0.6948
+  ...
+# Subtest: material load is atomic and a failed image cannot expose a partially skinned page
+ok 112 - material load is atomic and a failed image cannot expose a partially skinned page
+  ---
+  duration_ms: 2.0716
+  ...
+# Subtest: production startup blocks incomplete artwork, retries the package and opens the material home
+ok 113 - production startup blocks incomplete artwork, retries the package and opens the material home
+  ---
+  duration_ms: 16.8541
+  ...
+# Subtest: all secondary screens render their static surfaces as images while keeping actual dynamic values
+ok 114 - all secondary screens render their static surfaces as images while keeping actual dynamic values
+  ---
+  duration_ms: 1.9361
+  ...
+1..114
+# tests 114
+# suites 0
+# pass 114
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1388.2484
+Done in 1.57s.

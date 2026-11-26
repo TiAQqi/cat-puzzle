@@ -4,14 +4,3 @@ node_modules/
 Thumbs.db
 __pycache__/
 project.private.config.json
-
-# Local backups and generated previews; keep authoring code and source assets.
-work/*
-!work/*.js
-!work/*.cjs
-!work/*.py
-!work/*.html
-!work/logic-pool-*.json
-!work/cat-blink-source.png
-!work/cat-early-source.png
-!work/cat-mid-source.png

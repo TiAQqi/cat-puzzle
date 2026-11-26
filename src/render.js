@@ -1,5 +1,16 @@
+const { renderOpening } = require('./opening');
 const COLORS = ['#ffd6d9','#d8efdd','#e6dcfa','#ffe4b8','#d7e9fa','#f8dbe9','#e9efc9','#f7d2b4','#b9e4e9','#dcc8b9'];
+const BOARD_COLORS = ['#f29ca5','#8ed3ad','#b4a0e2','#f3cf70','#86bce8','#e9a4cf','#c2d877','#eead76','#71c9cc','#bc9e8a'];
+const {toolButton}=require('./uiDecor');
 const {drawCatAnim,drawBoardCatIdle}=require('./catAnim');
+const { renderAdoption, drawAdoptedCat } = require('./adoptionRender');
+const { companionName } = require('./catCompanion');
+const { CATS } = require('./adoption');
+const { drawPlaceFeedback } = require('./placeFeedback');
+const { renderHome } = require('./home');
+const { drawSettings } = require('./audioSettings');
+const { renderDailyCalendar } = require('./dailyCalendar');
+let renderFont='sans-serif';
 function round(ctx, x, y, w, h, r, color) {
   ctx.fillStyle = color; ctx.beginPath();
   ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
@@ -8,7 +19,7 @@ function round(ctx, x, y, w, h, r, color) {
   ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.fill();
 }
 function label(ctx, text, x, y, size = 18, color = '#5b4741', align = 'left', weight = 'normal') {
-  ctx.fillStyle = color; ctx.font = `${weight} ${size}px sans-serif`; ctx.textAlign = align; ctx.fillText(text, x, y); ctx.textAlign = 'left';
+  ctx.fillStyle = color; ctx.font = `${weight} ${size}px ${renderFont}`; ctx.textAlign = align; ctx.fillText(text, x, y); ctx.textAlign = 'left';
 }
 function cat(ctx, x, y, scale = 1, color = '#f4ad79') {
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
@@ -26,43 +37,9 @@ function cat(ctx, x, y, scale = 1, color = '#f4ad79') {
 function ellipse(ctx,x,y,rx,ry,color) {
   ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();
 }
-function heroCat(ctx,x,y,scale=1,cheer=false) {
-  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-  ellipse(ctx,0,88,105,17,'rgba(91,71,65,.13)');
-  ctx.fillStyle='#8e817b';ctx.beginPath();ctx.moveTo(55,48);ctx.bezierCurveTo(125,35,117,105,74,93);ctx.lineWidth=19;ctx.strokeStyle='#8e817b';ctx.lineCap='round';ctx.stroke();
-  ellipse(ctx,0,39,88,60,'#928780');ellipse(ctx,0,51,66,43,'#f9f5ee');
-  ellipse(ctx,-58,80,24,13,'#f9f5ee');ellipse(ctx,58,80,24,13,'#f9f5ee');
-  ctx.fillStyle='#887b75';ctx.beginPath();ctx.moveTo(-77,-19);ctx.lineTo(-69,-88);ctx.lineTo(-30,-55);ctx.quadraticCurveTo(0,-63,30,-55);ctx.lineTo(69,-88);ctx.lineTo(77,-19);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#f3b9b2';ctx.beginPath();ctx.moveTo(-67,-36);ctx.lineTo(-63,-72);ctx.lineTo(-40,-50);ctx.closePath();ctx.fill();
-  ctx.beginPath();ctx.moveTo(67,-36);ctx.lineTo(63,-72);ctx.lineTo(40,-50);ctx.closePath();ctx.fill();
-  ellipse(ctx,0,-10,82,63,'#978b84');
-  ellipse(ctx,0,11,66,42,'#fcf8f1');
-  ctx.fillStyle='#6c5a54';ctx.beginPath();ctx.moveTo(-33,-62);ctx.quadraticCurveTo(-20,-47,-20,-35);ctx.lineTo(-38,-40);ctx.closePath();ctx.fill();
-  ctx.beginPath();ctx.moveTo(33,-62);ctx.quadraticCurveTo(20,-47,20,-35);ctx.lineTo(38,-40);ctx.closePath();ctx.fill();
-  ctx.beginPath();ctx.moveTo(-9,-59);ctx.lineTo(0,-38);ctx.lineTo(9,-59);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='#57443e';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();
-  if(cheer){ctx.arc(-28,-9,6,Math.PI,0);ctx.moveTo(22,-9);ctx.arc(28,-9,6,Math.PI,0);}
-  else{ctx.arc(-28,-8,7,0,Math.PI);ctx.moveTo(21,-8);ctx.arc(28,-8,7,0,Math.PI);}
-  ctx.stroke();
-  ellipse(ctx,0,5,5,3,'#d78d8a');
-  ctx.beginPath();ctx.moveTo(0,9);ctx.quadraticCurveTo(-8,19,-17,12);ctx.moveTo(0,9);ctx.quadraticCurveTo(8,19,17,12);ctx.stroke();
-  ellipse(ctx,-46,11,15,8,'rgba(241,156,149,.46)');ellipse(ctx,46,11,15,8,'rgba(241,156,149,.46)');
-  ctx.strokeStyle='#cab5aa';ctx.lineWidth=1.7;for(const s of [-1,1]){
-    ctx.beginPath();ctx.moveTo(s*47,8);ctx.lineTo(s*78,0);ctx.moveTo(s*48,16);ctx.lineTo(s*77,17);ctx.stroke();
-  }
-  if(cheer){
-    ellipse(ctx,-91,34,21,27,'#f9f5ee');ellipse(ctx,91,34,21,27,'#f9f5ee');
-    for(const side of [-1,1]){ellipse(ctx,side*91,27,8,7,'#efa9a5');ellipse(ctx,side*82,13,4,5,'#efa9a5');ellipse(ctx,side*100,13,4,5,'#efa9a5');}
-  }
-  ctx.restore();
-}
+function heroCat(ctx,x,y,scale=1){cat(ctx,x,y,scale*3.5);}
 function homeBackdrop(ctx) {
   ctx.fillStyle='#faf5ee';ctx.fillRect(0,0,390,844);
-  ctx.fillStyle='#fffaf4';
-  for(let row=0;row<14;row++)for(let col=0;col<7;col++){
-    const x=col*58-8,y=row*58+15;
-    round(ctx,x,y,53,53,12,(row+col)%5===0?'#f8eee5':'#fffaf4');
-  }
   ctx.fillStyle='rgba(255,223,190,.32)';ctx.beginPath();ctx.arc(25,820,130,0,7);ctx.fill();
   ctx.fillStyle='rgba(218,235,216,.42)';ctx.beginPath();ctx.arc(375,70,120,0,7);ctx.fill();
 }
@@ -93,7 +70,8 @@ function ruleDiagram(ctx,x,y,type){
     }
   }
 }
-function ruleHints(ctx){
+function ruleHints(ctx,assets){
+  if(assets?.skin){assets.skin.rules(ctx,assets.art);return;}
   round(ctx,13,175,364,76,20,'#fffdf8');
   const cards=[['同色只放','一只猫'],['每行每列','各一只'],['猫咪之间','不相邻']];
   for(let i=0;i<3;i++){
@@ -104,7 +82,8 @@ function ruleHints(ctx){
     label(ctx,cards[i][1],x+43,227,11,'#805951','left','bold');
   }
 }
-function deductionCard(ctx,step){
+function deductionCard(ctx,step,assets){
+  if(assets?.skin){assets.skin.hint(ctx,step,assets);return;}
   round(ctx,13,175,364,76,20,'#fffdf8');
   round(ctx,20,181,350,64,13,'#fff0dd');
   label(ctx,step.title,31,198,14,'#805951','left','bold');
@@ -122,49 +101,36 @@ function sparkles(ctx,age,count=22){
     ctx.save();ctx.translate(x,y);ctx.rotate(i*.7+age*.002);ctx.fillStyle=COLORS[i%COLORS.length];ctx.fillRect(-4,-7,8,14);ctx.restore();
   }
 }
-function render(ctx, state, width, height, sharedCanvas, assets = {}, safeTop = 0) {
+function render(ctx, state, width, height, sharedCanvas, assets = {}, safeTop = 0, safeBottom = 0) {
+  renderFont=assets.skin?assets.skin.font():'sans-serif';
   const sx = width / 390, sy = (height-safeTop) / 844;
   ctx.save();
   ctx.fillStyle = '#faf5ee'; ctx.fillRect(0, 0, width, height);
-  if(state.screen==='home'){
-    ctx.save();ctx.scale(sx,height/844);
-    homeBackdrop(ctx);
-    ctx.restore();
+  if(state.screen==='opening'||(assets.materialRequired&&!assets.skin)){
+    renderOpening(ctx,state,assets,width,height,safeTop,safeBottom,{round,label,cat});
+    ctx.restore();return;
   }
-  ctx.translate(0,safeTop); ctx.scale(sx, sy);
-  if (state.screen === 'opening') {
-    const progress=Math.min(1,(Date.now()-(state.openingStartedAt||Date.now()))/2800);
-    ctx.fillStyle='#faf5ee';ctx.fillRect(0,0,390,844);
-    ctx.save();ctx.globalAlpha=Math.min(1,progress*4);
-    label(ctx,'把忙碌放在一旁，',195,253,25,'#805951','center','bold');
-    label(ctx,'和小猫慢慢想一格。',195,291,25,'#805951','center','bold');
-    ctx.restore();
-    round(ctx,47,536,296,12,6,'#e8ded5');
-    if(progress>0)round(ctx,47,536,296*progress,12,6,'#f29a69');
-    if(assets.catFace)ctx.drawImage(assets.catFace,Math.min(324,39+276*progress),494,43,41);
-    else cat(ctx,62+276*progress,514,.65);
-    label(ctx,'喵了个占',195,647,43,'#80513f','center','bold');
-    label(ctx,'一只猫，一格好心情',195,679,16,'#ab8b7e','center');
-  } else if (state.screen === 'home') {
-    round(ctx,24,55,342,72,26,'rgba(255,253,248,.94)');
-    if(assets.catFace)ctx.drawImage(assets.catFace,33,63,52,49);else cat(ctx,59,88,1);
-    label(ctx,`下一站 · 第 ${Math.min(state.unlocked+1,state.totalLevels)} 关`,99,85,18,'#6c4c43','left','bold');
-    label(ctx,'来和小猫一起解开方格',99,109,13,'#a58c80');
-    label(ctx,'⚙',339,101,26,'#805951','center');
-    label(ctx,'喵了个占',195,201,43,'#80513f','center','bold');
-    label(ctx,'一只猫，一格好心情',195,230,15,'#a58c80','center');
-    ctx.fillStyle='rgba(255,255,255,.53)';ctx.beginPath();ctx.arc(195,396,127,0,7);ctx.fill();
-    if(!drawCatAnim(ctx,assets,'idle',Date.now()-(state.homeStartedAt||0),104,250,182,273,'catIdle'))heroCat(ctx,195,405,1.1);
-    button(ctx,45,557,300,66,'继续闯关','#ffa68f','#fff');
-    button(ctx,45,638,300,66,'今日挑战','#bde5d3');
-    button(ctx,45,719,145,58,'关卡选择','#f8e2bd');
-    button(ctx,200,719,145,58,'好友榜','#e6d9f4');
+  if(assets.skin&&state.screen!=='home')assets.skin.backdrop(ctx,assets.art,width,height,state.screen==='play'&&!state.settingsOpen ? .28 : 1,state);
+  if(state.screen==='home'){
+    if(assets.homeScene){ctx.fillStyle='#f9d7c1';ctx.fillRect(0,0,width,height);}
+    else{ctx.save();ctx.scale(sx,height/844);homeBackdrop(ctx);ctx.restore();}
+  }
+  if(state.screen==='play'&&assets.homeScene&&!assets.skin){
+    ctx.save();ctx.globalAlpha=.28;ctx.drawImage(assets.homeScene,0,0,width,height);ctx.restore();
+    ctx.fillStyle='rgba(255,241,219,.35)';ctx.fillRect(0,0,width,height);
+  }
+  if(assets.skin&&state.screen!=='home'){const view=assets.skin.viewport(width,height,safeTop,safeBottom);ctx.translate(view.x,view.y);ctx.scale(view.scale,view.scale);}else{ctx.translate(0,safeTop);ctx.scale(sx,state.screen==='home'?sx:sy);}
+  if(state.screen==='home'){
+    renderHome(ctx,state,assets,{label,round,button,heroCat},(height-safeTop-safeBottom)/sx);
+    ctx.restore();return;
+  }
+  if(assets.skin&&assets.skin.render(ctx,state,assets,sharedCanvas,formatTime)){ctx.restore();return;}
+  if(renderAdoption(ctx,state,assets,{label,round,button,heroCat})){ctx.restore();return;}
+  if (state.screen === 'dailyCalendar') {
+    renderDailyCalendar(ctx,state,{round,label,button,formatTime});
   } else if (state.screen === 'settings') {
     label(ctx,'‹',28,70,36);label(ctx,'游戏设置',195,70,30,'#6c4c43','center','bold');
-    cat(ctx,195,163,2.2);
-    button(ctx,42,240,306,70,`震动反馈  ${state.haptics?'开':'关'}`,'#d8efdd');
-    button(ctx,42,335,306,70,`游戏音效  ${state.sound?'开':'关'}`,'#ffe4b8');
-    label(ctx,'可以随时回来调整，玩得舒服最重要',195,460,16,'#9a8076','center');
+    drawSettings(ctx,state,{round,label,button});
   } else if (state.screen === 'levels') {
     label(ctx,'‹',28,70,36);label(ctx,'选择关卡',195,70,30,'#6c4c43','center','bold');
     const pageCount = Math.ceil(state.totalLevels / 20);
@@ -182,23 +148,48 @@ function render(ctx, state, width, height, sharedCanvas, assets = {}, safeTop = 
     label(ctx,'5×5 → 10×10  ·  越往后越难',195,745,17,'#9a8076','center');
   } else if (state.screen === 'play') {
     const board = state.board, n = board.size, cell = Math.min(62, (n>=8?350:332)/n), size = cell*n;
-    label(ctx,'‹',28,61,36);label(ctx,`用时 ${formatTime(state.elapsed)}`,195,61,34,'#6c4c43','center','bold');
-    for(const x of [25,145,265])round(ctx,x,91,100,66,18,'#fffdf8');
-    label(ctx,'关卡',75,112,14,'#9a8076','center');
-    label(ctx,state.daily?'每日':String(state.level + 1),75,143,24,'#6c4c43','center','bold');
-    label(ctx,'猫咪',195,112,14,'#9a8076','center');
-    label(ctx,`${state.cats.size}/${n}`,195,143,24,'#6c4c43','center','bold');
-    label(ctx,'鱼干',315,112,14,'#9a8076','center');
-    label(ctx,state.daily?'∞':`${Math.max(0,3-state.errors)}/3`,315,143,24,'#6c4c43','center','bold');
-    if(state.hintPreview)deductionCard(ctx,state.hintPreview);else ruleHints(ctx);
-    const left = (390-size)/2, top = 260 + Math.max(0,7-n)*14;
+    if(assets.skin)assets.skin.playHeader(ctx,state,assets,formatTime);else{
+    round(ctx,10,31,43,43,21,'#e3c9aa');round(ctx,10,28,43,43,21,'#fff1d9');
+    label(ctx,'‹',31,60,32,'#89553b','center','bold');
+    if(assets.homeLogo)ctx.drawImage(assets.homeLogo,105,-2,180,90);
+    else label(ctx,'喵了个占',195,59,30,'#80513f','center','bold');
+    round(ctx,113,84,164,36,18,'#d99370');round(ctx,115,82,160,34,17,'#c97a5b');
+    ctx.save();ctx.textBaseline='middle';
+    label(ctx,state.daily?'今日挑战':`第 ${state.level+1} 关`,195,99,19,'#fff3df','center','bold');
+    ctx.restore();
+    round(ctx,20,127,350,38,19,'#e4c9a6');round(ctx,20,124,350,38,19,'#fff1dc');
+    round(ctx,25,128,126,30,15,'#e5eacb');round(ctx,156,128,94,30,15,'#fae4c7');round(ctx,255,128,110,30,15,'#fae4c7');
+    ctx.save();ctx.textBaseline='middle';
+    label(ctx,`用时 ${formatTime(state.elapsed)}`,88,143,16,'#80513f','center','bold');
+    const fishCount=`${Math.max(0,3-state.errors)}/3`,catCount=`${state.cats.size}/${n}`;
+    if(assets.playStats){
+      const art=assets.playStats;
+      for(const [index,text,center] of [[0,fishCount,203],[1,catCount,310]]){
+        ctx.font='bold 18px sans-serif';
+        const textWidth=ctx.measureText(text)?.width||text.length*10;
+        const left=center-(26+7+textWidth)/2;
+        ctx.drawImage(art,index*art.width/2,0,art.width/2,art.height,left,130,26,26);
+        label(ctx,text,left+33+textWidth/2,143,18,'#80513f','center','bold');
+      }
+    }else{
+      fish(ctx,177,143,true);label(ctx,fishCount,220,143,18,'#80513f','center','bold');
+      cat(ctx,278,143,.38);label(ctx,catCount,323,143,18,'#80513f','center','bold');
+    }
+    ctx.restore();
+    }
+    if(state.hintPreview)deductionCard(ctx,state.hintPreview,assets);else ruleHints(ctx,assets);
+    const left = (390-size)/2, top = assets.skin?320:260 + Math.max(0,7-n)*14;
     const gap=Math.max(4,Math.round(cell*.085)),tile=cell-gap,radius=Math.min(9,tile*.16);
     state.boardRect = {left,top,cell,size};
-    round(ctx,left-8,top-8,size+16,size+16,19,'#fffdf8');
+    if(assets.skin)assets.skin.boardFrame(ctx,assets.art,left,top,size);else{
+    round(ctx,left-10,top-6,size+20,size+20,21,'#dfc09e');
+    round(ctx,left-10,top-10,size+20,size+20,21,'#fff2db');
+    round(ctx,left-5,top-5,size+10,size+10,15,'#e7c9a5');
+    }
     const evidence=new Set(state.hintPreview?.evidence||[]),targets=new Set(state.hintPreview?.cells||[]);
     for (let r=0;r<n;r++) for(let c=0;c<n;c++) {
       const index=r*n+c, x=left+c*cell, y=top+r*cell;
-      round(ctx,x+gap/2,y+gap/2,tile,tile,radius,COLORS[board.regions[index]%COLORS.length]);
+      round(ctx,x+gap/2,y+gap/2,tile,tile,radius,BOARD_COLORS[board.regions[index]%BOARD_COLORS.length]);
       if(state.hintPreview&&!evidence.has(index)&&!targets.has(index))round(ctx,x+gap/2,y+gap/2,tile,tile,radius,'rgba(255,253,248,.48)');
       const marked=state.marks.has(index),eraseAt=state.eraseAnimations?.get(index);
       if (marked||eraseAt!==undefined&&Date.now()-eraseAt<220) {
@@ -231,6 +222,7 @@ function render(ctx, state, width, height, sharedCanvas, assets = {}, safeTop = 
             drawBoardCatIdle(ctx,assets,clock,index,ix,iy,icon,icon*.91,strength);
           }
         }else cat(ctx,x+cell/2,y+cell*.56,cell/44*pop,board.givens.includes(index)?'#e8a27d':'#f4ad79');
+        if(!board.givens.includes(index))drawPlaceFeedback(ctx,x,y,cell,age);
       }
       if (state.error===index) round(ctx,x+gap/2,y+gap/2,tile,tile,radius,'rgba(238,92,105,.36)');
       if(evidence.has(index))hintOutline(ctx,x+gap/2,y+gap/2,tile,radius,'#9a786d');
@@ -266,61 +258,92 @@ function render(ctx, state, width, height, sharedCanvas, assets = {}, safeTop = 
         ctx.restore();
         const pop=Math.min(1,.85+age/600),bannerY=top+size+22;
         ctx.save();ctx.globalAlpha=fade;ctx.translate(195,bannerY);ctx.scale(pop,pop);
-        round(ctx,-93,-15,186,30,15,'#ef9e65');
+        if(assets.skin)assets.skin.image(ctx,assets.art,'button-coral',-93,-15,186,30);else round(ctx,-93,-15,186,30,15,'#ef9e65');
         label(ctx,state.clearFx.rows.length+state.clearFx.cols.length>1?'DOUBLE CLEAR!':'CLEAR!',0,6,18,'#fffdf8','center','bold');
         ctx.restore();
       }
     }
     const y=top+size+45;
-    const hintLabel=state.hintPreview?(state.hintPreview.type==='place'?'放在这里':'标记排除'):'提示';
-    button(ctx,24,y,106,66,'撤销','#ffe5c8');button(ctx,142,y,106,66,hintLabel,'#e5d6f6');button(ctx,260,y,106,66,'设置','#ccebdc');
-    label(ctx,state.hintPreview?'先看看线索，再点紫色按钮确认':'轻点标记  ·  双击放猫',195,y+105,state.hintPreview?14:16,'#9a8076','center');
+    const hintLabel=state.hintAdPending?'加载中…':state.hintPreview?(state.hintPreview.type==='place'?'放在这里':'标记排除'):'提示';
+    if(assets.skin)assets.skin.tools(ctx,state,assets,y,hintLabel);else{
+    const font='sans-serif';
+    toolButton(ctx,round,label,24,y,'undo','撤销',false,assets.playTools,font);
+    if(state.hintsEnabled)toolButton(ctx,round,label,142,y,'hint',hintLabel,true,assets.playTools,font);
+    toolButton(ctx,round,label,260,y,'settings','设置',false,assets.playTools,font);
+    }
+    label(ctx,state.hintPreview?'先看看线索，再点灯泡按钮确认':'轻点标记  ·  双击放猫',195,y+105,state.hintPreview?14:16,'#9a8076','center');
     if (state.toast) label(ctx,state.toast,195,814,15,'#d8756b','center');
     if(state.tutorialStep>=0){
       const step=state.tutorialStep;
-      ctx.fillStyle='rgba(57,42,39,.58)';ctx.fillRect(0,0,390,844);
+      if(assets.skin)assets.skin.scrim(ctx,width,height,safeTop,safeBottom);else{ctx.fillStyle='rgba(57,42,39,.58)';ctx.fillRect(0,0,390,844);}
       if(step>0){
         const i=step===1?state.tutorialMark:state.tutorialPlace,c=i%n,r=Math.floor(i/n),tx=left+c*cell,ty=top+r*cell;
-        round(ctx,tx+gap/2,ty+gap/2,tile,tile,radius,COLORS[board.regions[i]%COLORS.length]);
+        round(ctx,tx+gap/2,ty+gap/2,tile,tile,radius,BOARD_COLORS[board.regions[i]%BOARD_COLORS.length]);
         ctx.strokeStyle='#fff5cc';ctx.lineWidth=4+Math.sin(Date.now()/200)*1.5;ctx.strokeRect(tx+2,ty+2,cell-4,cell-4);
         label(ctx,'☝',tx+cell*.83,ty+cell*.9+Math.sin(Date.now()/250)*5,28,'#fff','center');
       }
+      if(assets.skin)assets.skin.tutorial(ctx,state,assets.art);else{
       round(ctx,27,565,336,165,27,'#fff9ed');
       label(ctx,step===0?'欢迎来到喵了个占':step===1?'先做一个排除标记':'再放进一只猫',195,608,23,'#6c4c43','center','bold');
       label(ctx,step===0?'每行、每列、每个颜色都只能有一只猫':step===1?'轻点发光的格子，画上 ×':'点发光的格子放猫（正式游戏双击）',195,641,15,'#8a7168','center');
-      if(step===0)button(ctx,91,659,208,50,'开始练习','#bde5d3');
+      if(step===0){if(assets.skin)assets.skin.button(ctx,assets.art,91,659,208,50,'开始练习','sage');else button(ctx,91,659,208,50,'开始练习','#bde5d3');}
+      }
     }
-    if (state.settingsOpen) {round(ctx,36,350,318,195,25,'#fffdf8');label(ctx,'游戏设置',195,391,23,'#6c4c43','center','bold');label(ctx,`震动反馈：${state.haptics?'开':'关'}`,195,438,20,'#6c4c43','center');label(ctx,`游戏音效：${state.sound?'开':'关'}`,195,499,20,'#6c4c43','center');}
+    if (state.settingsOpen) {
+      round(ctx,0,0,390,844,0,'rgba(80,60,50,.32)');
+      if(assets.skin){if(!assets.art['settings-shell']){assets.skin.backdrop(ctx,assets.art,390,844,1,state);assets.skin.image(ctx,assets.art,'title-settings',75,30,210,70);assets.skin.button(ctx,assets.art,290,40,70,50,'完成','cream',16);}assets.skin.settings(ctx,state,assets.art);}else{
+      label(ctx,'游戏设置',195,72,26,'#fffdf8','center','bold');
+      button(ctx,290,40,70,50,'完成','#fffdf8');
+      drawSettings(ctx,state,{round,label,button});
+      }
+    }
   } else if (state.screen === 'result') {
     const age=Date.now()-(state.fx?.at||0);
     round(ctx,33,80,324,445,30,'#fffdf8');
     const reveal=Math.min(1,age/350),bounce=Math.sin(age/260)*3;
     ctx.save();ctx.globalAlpha=reveal;
-    if(!drawCatAnim(ctx,assets,'happy',age,91,98+bounce,208,312,'catHappy'))heroCat(ctx,195,230,1.15,true);
+    const selected=state.adoption?.selected??-1,catHeight=selected<0?312:277;
+    if(!drawAdoptedCat(ctx,assets,selected,91,410-catHeight+bounce,208,catHeight,age,true))heroCat(ctx,195,230,1.15,true);
     ctx.restore();
     if(age<6000)sparkles(ctx,age,27);
-    label(ctx,'喵！挑战完成',195,428,30,'#6c4c43','center','bold');
+    label(ctx,`${companionName(state)}陪你过关啦`,195,428,28,'#6c4c43','center','bold');
     label(ctx,`用时 ${formatTime(state.elapsed)}`,195,468,25,'#de8a6d','center','bold');
-    label(ctx,state.daily?'今日挑战已完成':`本关最快 ${formatTime(state.bestTime||state.elapsed)}`,195,502,16,'#9a8076','center');
+    label(ctx,state.daily?`${state.dailyDate||''} 挑战已完成`:`本关最快 ${formatTime(state.bestTime||state.elapsed)}`,195,502,16,'#9a8076','center');
     if (state.daily) {
-      button(ctx,48,548,294,65,'查看好友榜','#bde5d3');
-    } else button(ctx,48,548,294,65,state.level + 1 < state.totalLevels ? '下一关' : '全部通关', '#ffa68f','#fff');
-    button(ctx,48,640,294,58,'返回首页','#fffdf8');
+      button(ctx,48,548,294,70,'查看好友榜','#bde5d3');
+    } else button(ctx,48,548,294,70,state.rewardPending>=0?`领取新伙伴 · ${CATS[state.rewardPending].name}`:state.level + 1 < state.totalLevels ? '下一关' : '全部通关', '#ffa68f','#fff');
+    round(ctx,48,638,140,70,20,'#fffdf8');
+    round(ctx,202,638,140,70,20,'#f4e6d4');
+    label(ctx,'返回首页',118,680,18,'#6c4c43','center','bold');
+    label(ctx,'分享挑战',272,680,18,'#6c4c43','center','bold');
+    if(state.daily)button(ctx,48,738,294,56,'查看猫爪日历','#d8efdd');
   } else if(state.screen==='fail'){
     round(ctx,33,80,324,445,30,'#fffdf8');
     const age=Date.now()-(state.fx?.at||0);
     if(assets.catIdle)ctx.drawImage(assets.catIdle,91,98+Math.sin(age/500)*2,208,312);
     else heroCat(ctx,195,230,1.15);
     label(ctx,'小鱼干用完啦',195,428,30,'#6c4c43','center','bold');
-    label(ctx,'再试一次，猫咪等着你',195,474,18,'#9a8076','center');
-    button(ctx,48,548,294,65,'重试本关','#ffa68f','#fff');
-    button(ctx,48,640,294,58,'返回首页','#fffdf8');
+    label(ctx,state.reviveUsed?'再试一次，猫咪等着你':'看完广告恢复 1 条小鱼干',195,474,18,'#9a8076','center');
+    if(!state.reviveUsed){
+      label(ctx,'保留当前棋盘 · 每局限一次',195,505,14,'#9a8076','center');
+      button(ctx,48,548,294,65,state.reviveAdPending?'广告加载中…':'看广告继续',state.reviveAdPending?'#e5d6f6':'#bde5d3');
+      button(ctx,48,635,140,58,'重试本关','#fffdf8');
+      button(ctx,202,635,140,58,'返回首页','#fffdf8');
+    }else{
+      button(ctx,48,548,294,65,'重试本关','#ffa68f','#fff');
+      button(ctx,48,640,294,58,'返回首页','#fffdf8');
+    }
+    if(state.toast)label(ctx,state.toast,195,814,15,'#d8756b','center');
   } else if (state.screen === 'rank') {
     label(ctx,'‹',28,70,36);label(ctx,'今日好友榜',195,70,30,'#6c4c43','center','bold');
     if(state.rankTime)label(ctx,`我的今日用时  ${formatTime(state.rankTime)}`,195,106,17,'#9a8076','center');
     round(ctx,20,135,350,555,24,'#fffdf8');
-    if (state.rankReady && sharedCanvas) ctx.drawImage(sharedCanvas,0,0,sharedCanvas.width||720,sharedCanvas.height||850,29,151,332,523);
-    else label(ctx,'正在读取好友用时…',195,275,19,'#9a8076','center');
+    if (state.rankReady && sharedCanvas && state.rankStatus==='reading') ctx.drawImage(sharedCanvas,0,0,sharedCanvas.width||720,sharedCanvas.height||850,29,151,332,523);
+    else {
+      const message=state.rankStatus==='reading'?'好友榜画面暂不可用，请重试':state.rankMessage||'好友榜暂不可用，请稍后重试';
+      const lines=message.match(/[^\n]{1,18}/g)||[];
+      lines.forEach((line,i)=>label(ctx,line,195,250+i*30,17,'#9a8076','center'));
+    }
     button(ctx,25,730,160,62,state.rankStatus==='denied'?'打开设置':'重试','#ffe4b8');
     button(ctx,205,730,160,62,'返回首页','#bde5d3');
   }

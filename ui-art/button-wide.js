@@ -1,0 +1,22 @@
+module.exports = {
+  "下一关": "plain-wide-0",
+  "全部通关": "plain-wide-1",
+  "查看好友榜": "plain-wide-2",
+  "查看猫爪日历": "plain-wide-3",
+  "开始今日挑战": "plain-wide-4",
+  "查看今日成绩": "plain-wide-5",
+  "带它回首页": "plain-wide-6",
+  "分享新伙伴": "plain-wide-7",
+  "重试本关": "plain-wide-8",
+  "返回首页": "plain-wide-9",
+  "单曲循环": "plain-wide-10",
+  "自动轮播": "plain-wide-11",
+  "晴天猫步": "plain-wide-12",
+  "午后小憩": "plain-wide-13",
+  "月下窗台": "plain-wide-14",
+  "让小墨陪伴": "plain-wide-15",
+  "开始练习": "plain-wide-16",
+  "轻点进入猫咪小屋": "plain-wide-17",
+  "看广告继续": "plain-wide-18",
+  "分享挑战": "plain-wide-19"
+};

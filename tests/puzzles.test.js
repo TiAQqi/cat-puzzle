@@ -3,10 +3,21 @@ const assert = require('node:assert/strict');
 const puzzles = require('../src/puzzles.js');
 const { solve, conflict, completed } = require('../src/logic');
 
-test('one hundred progressive boards have a unique solution and blank late starts', () => {
-  assert.equal(puzzles.length, 100);
-  for (const [size, count] of [[5, 10], [6, 10], [7, 20], [8, 20], [9, 20], [10, 20]]) assert.equal(puzzles.filter(p => p.size === size).length, count);
-  assert.equal(new Set(puzzles.map(p => `${p.size}:${p.regions.join(',')}:${p.givens.join(',')}`)).size, 100);
+test('every size includes both occupied and empty centres, without a guaranteed cat cell', () => {
+  for (const size of new Set(puzzles.map(board => board.size))) {
+    const chapter = puzzles.filter(board => board.size === size);
+    const low = Math.floor((size - 1) / 2), high = Math.floor(size / 2);
+    const central = chapter.filter(board => board.solution.some((col, row) => row >= low && row <= high && col >= low && col <= high));
+    assert.ok(central.length > 0 && central.length < chapter.length, `${size}: centre bias`);
+    if (size === 6) assert.equal(central.length, 5);
+    for (let row = 0; row < size; row++) assert.ok(new Set(chapter.map(board => board.solution[row])).size > 1);
+  }
+});
+
+test('160 progressive boards have a unique solution and blank late starts', () => {
+  assert.equal(puzzles.length, 160);
+  for (const [size, count] of [[5, 10], [6, 10], [7, 20], [8, 20], [9, 20], [10, 80]]) assert.equal(puzzles.filter(p => p.size === size).length, count);
+  assert.equal(new Set(puzzles.map(p => `${p.size}:${p.regions.join(',')}:${p.givens.join(',')}`)).size, 160);
   for (const [level,board] of puzzles.entries()) {
     if(level>0)assert.ok(puzzles[level-1].size<=board.size);
     if(level<20)assert.ok(board.givens.length>0,board.id);

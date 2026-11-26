@@ -16,8 +16,15 @@ function boot() {
     }
   } };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/platform.js'), 'utf8'), scope);
-  return { sound: scope.module.exports.sound, contexts, advance(ms) { now += ms; } };
+  return { sound: scope.module.exports.sound, setSoundVolume: scope.module.exports.setSoundVolume, contexts, advance(ms) { now += ms; } };
 }
+
+test('effect volume updates active contexts and applies to newly created variants',()=>{
+  const game=boot();game.sound(true,'mark');
+  game.setSoundVolume(.5);assert.equal(game.contexts[0].volume,.55*.5);
+  game.advance(80);game.sound(true,'mark');assert.equal(game.contexts[1].volume,.55*.5);
+  game.setSoundVolume(0);assert.equal(game.contexts[0].volume,0);assert.equal(game.contexts[1].volume,0);
+});
 
 test('rapid action sounds are bounded and alternate without cutting the previous note', () => {
   const game = boot();
@@ -54,4 +61,13 @@ test('an audio load failure can recover on a subsequent interaction', () => {
   game.advance(200); game.sound(true, 'clear');
   assert.equal(game.contexts.length, 2);
   assert.equal(game.contexts[1].plays, 1);
+});
+
+test('placement cue respects mute and rapid repeats rotate through bounded variants',()=>{
+  const game=boot();game.sound(false,'place');assert.equal(game.contexts.length,0);
+  game.sound(true,'place');game.sound(true,'place');assert.equal(game.contexts.length,1);
+  game.advance(80);game.sound(true,'place');game.advance(80);game.sound(true,'place');
+  assert.deepEqual(game.contexts.map(audio=>audio.src),['audio/place.wav','audio/place-2.wav','audio/place-3.wav']);
+  game.advance(80);game.sound(true,'place');assert.equal(game.contexts.length,3);
+  assert.equal(game.contexts[0].plays,2);
 });

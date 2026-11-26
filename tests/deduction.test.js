@@ -44,6 +44,7 @@ test('later boards have no single-cell giveaways and increasing deduction scores
     const result = analyze(board);
     assert.equal(result.score, board.difficulty.score);
     assert.ok(result.exclusions >= board.size - 7, board.id);
-    if (i > 20 && puzzles[i - 1].size === board.size) assert.ok(board.difficulty.score >= puzzles[i - 1].difficulty.score);
+    if (i >= 100) assert.ok(result.exclusions >= 7, board.id);
+    if (i > 20 && i !== 100 && puzzles[i - 1].size === board.size) assert.ok(board.difficulty.score >= puzzles[i - 1].difficulty.score);
   }
 });

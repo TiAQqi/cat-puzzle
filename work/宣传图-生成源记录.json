@@ -1,0 +1,453 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-05",
+  "status": "complete",
+  "backup": "work/宣传图旧版备份/20261105-093929/宣传图",
+  "images": [
+    {
+      "key": "logic-master",
+      "dest": "01-logic.png",
+      "ref": "work/游戏截图/play.png",
+      "prompt": "Use case: ads-marketing. Create a finished high quality Chinese mobile puzzle game promotional poster, portrait 2:3 format, 1024x1536. Style reference images show the CURRENT shipped game design; follow it faithfully. Reference 1 is the EXACT brand logo to preserve: Chinese text 喵了个占 in puffy rounded ivory cream lettering on a warm terracotta cat-ear sign, small pink paw and olive green ribbon. Reference 2 is the cozy sunlit cat room and creamy molded UI materials, reference 3 is relevant gameplay. Reference 4 is the exact black and white kitten hero identity: amber eyes, white central muzzle and chest, distinctive white eyebrow patches. Warm peach sunlit room, window and airy curtain, leaves, cream embroidered round cushion, tactile lightweight soft 3D cream molding, terracotta orange and sage green; editorial polish, generous readable hierarchy. This must clearly be the same game as references. Rounded buttery cream Chinese display lettering, gentle embossed depth with legible shadows. No flat graphic typography, no neon colors, no heavy glossy plastic. Keep every word, logo and important subject at least 5% from edges. No phone frame, no QR code, no invented service logos, no fake awards or claims. Main hero cat belongs physically in scene with mat and contact shadow, not a sticker. Avoid putting cat ears on every plaque. Theme: logic puzzle. Exact text only: logo 喵了个占; big two-line headline 被猫咪吸引 / 被解谜留住; smaller line 160关逻辑挑战; bottom cream/terracotta plaque 把猫咪放对位置. Upper third contains logo and headline. Middle/lower shows a clean beautiful cream-framed 5 by 5 puzzle board closely matching gameplay reference: solid pink, mint, lavender, yellow, blue square cells, 2 small black-white cat face tokens and a few white X marks; no random extra rows, no jigsaw shapes. Large hero kitten stands beside the board on a sage-trimmed cream mat, pointing gently toward one cell. Room depth and warm soft natural sunlight. Board and cat are visually dominant, readable spacious design.",
+      "refs": [
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/work/游戏截图/home.png",
+        "D:/woooooooooooooooork/cat-puzzle/work/游戏截图/play.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png"
+      ],
+      "source": "work/宣传图源文件/20261105/logic-master.png",
+      "output_hint": "Generated images are saved to C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef as C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-64d6461f-92a8-4a2b-9a50-df2a8068633e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-64d6461f-92a8-4a2b-9a50-df2a8068633e.png"
+    },
+    {
+      "key": "adoption-master",
+      "dest": "02-adoption.png",
+      "ref": "work/游戏截图/reward.png",
+      "prompt": "Use case: ads-marketing. Create a finished high quality Chinese mobile puzzle game promotional poster, portrait 2:3 format, 1024x1536. Style reference images show the CURRENT shipped game design; follow it faithfully. Reference 1 is the EXACT brand logo to preserve: Chinese text 喵了个占 in puffy rounded ivory cream lettering on a warm terracotta cat-ear sign, small pink paw and olive green ribbon. Reference 2 is the cozy sunlit cat room and creamy molded UI materials, reference 3 is relevant gameplay. Reference 4 is the exact black and white kitten hero identity: amber eyes, white central muzzle and chest, distinctive white eyebrow patches. Warm peach sunlit room, window and airy curtain, leaves, cream embroidered round cushion, tactile lightweight soft 3D cream molding, terracotta orange and sage green; editorial polish, generous readable hierarchy. This must clearly be the same game as references. Rounded buttery cream Chinese display lettering, gentle embossed depth with legible shadows. No flat graphic typography, no neon colors, no heavy glossy plastic. Keep every word, logo and important subject at least 5% from edges. No phone frame, no QR code, no invented service logos, no fake awards or claims. Main hero cat belongs physically in scene with mat and contact shadow, not a sticker. Avoid putting cat ears on every plaque. Theme: collect lovable feline companions by completing puzzle chapters. Exact text only: logo 喵了个占; two-line large headline 再过一关 / 离新猫咪更近一点; cream secondary pill 每完成20关，解锁一位新伙伴; bottom line 8位伙伴，等你慢慢集齐. Show black-white mascot front center and a happy orange kitten next to it, a harmonious group of eight OTHER small kittens with differing coats (orange, silver tabby, cream, calico, blue gray, siamese, brown tabby, white), ten? IMPORTANT count: total NINE kittens = one black-white mascot plus EXACTLY eight companions. All standing or sitting naturally together on ONE big cream oval embroidered rug with sage edge, not floating, each face clear, graceful visual depth, cozy sunlit cat room with cat shelf and soft curtain. Foreground black-white kitten and orange companion largest. No card grid. Cream embossed lettering and soft terracotta/sage molded plaques, rich yet airy.",
+      "refs": [
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/work/游戏截图/home.png",
+        "D:/woooooooooooooooork/cat-puzzle/work/游戏截图/reward.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png"
+      ],
+      "source": "work/宣传图源文件/20261105/adoption-master.png",
+      "output_hint": "Generated images are saved to C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef as C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-1f768c98-c282-4653-a294-f264c5b0f83f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-1f768c98-c282-4653-a294-f264c5b0f83f.png"
+    },
+    {
+      "key": "daily-master",
+      "dest": "03-daily.png",
+      "ref": "work/游戏截图/calendar.png",
+      "prompt": "Use case: ads-marketing. Create a finished high quality Chinese mobile puzzle game promotional poster, portrait 2:3 format, 1024x1536. Style reference images show the CURRENT shipped game design; follow it faithfully. Reference 1 is the EXACT brand logo to preserve: Chinese text 喵了个占 in puffy rounded ivory cream lettering on a warm terracotta cat-ear sign, small pink paw and olive green ribbon. Reference 2 is the cozy sunlit cat room and creamy molded UI materials, reference 3 is relevant gameplay. Reference 4 is the exact black and white kitten hero identity: amber eyes, white central muzzle and chest, distinctive white eyebrow patches. Warm peach sunlit room, window and airy curtain, leaves, cream embroidered round cushion, tactile lightweight soft 3D cream molding, terracotta orange and sage green; editorial polish, generous readable hierarchy. This must clearly be the same game as references. Rounded buttery cream Chinese display lettering, gentle embossed depth with legible shadows. No flat graphic typography, no neon colors, no heavy glossy plastic. Keep every word, logo and important subject at least 5% from edges. No phone frame, no QR code, no invented service logos, no fake awards or claims. Main hero cat belongs physically in scene with mat and contact shadow, not a sticker. Avoid putting cat ears on every plaque. Theme: a small daily puzzle achievement. Exact text only: logo 喵了个占; big two-line headline 每天一道题 / 给自己一点小成就; sage cream pill 今日挑战 · 每日同题; bottom plaque 一只猫，一格好心情. Hero kitten leans happily over the top of a cream desktop calendar on a sunlit wooden table. The calendar is a beautiful molded cream 7-column grid with a few terracotta paw stamps and one sage highlighted day, matching the game calendar in spirit without rendering tiny unreadable dates. Beside it a small 5 by 5 colored puzzle tile board peeks from lower right, solid pink mint lavender yellow blue cells, a cat token. Soft curtains, green sprigs, cream cloth mat, warm peach atmosphere, celebratory tiny gold star. Space headline above kitten, no clutter, high quality buttery round 3D typography.",
+      "refs": [
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/work/游戏截图/home.png",
+        "D:/woooooooooooooooork/cat-puzzle/work/游戏截图/calendar.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png"
+      ],
+      "source": "work/宣传图源文件/20261105/daily-master.png",
+      "output_hint": "Generated images are saved to C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef as C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-414fcc07-d5bc-4440-9a03-9179ba5c71e6.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-414fcc07-d5bc-4440-9a03-9179ba5c71e6.png"
+    },
+    {
+      "key": "logic-wide",
+      "dest": "upload-1280x720/01-logic.jpg",
+      "prompt": "Use case: ads-marketing. Recompose the supplied portrait poster into a finished LANDSCAPE 16:9 promotional image, 1920x1080 composition, for the SAME mobile game. Image 1 is the approved portrait campaign design to translate, image 2 is the exact current brand logo 喵了个占. Preserve character identities, warm sunlit cat room, airy cream and terracotta with sage accents, rounded buttery embossed Chinese lettering and light soft 3D materials. DO NOT crop the portrait or place it in a phone; create a new natural full-width scene composed for landscape. Keep logo and text in left half with generous readable hierarchy; kitten(s) and theme objects grouped on right half. ALL logo, headlines, cats, board/calendar must be fully visible, 6% safe margin. Keep background consistent across full canvas. No screenshots, no phone border, no QR codes, no fake badges. Use EXACT text: 喵了个占; 被猫咪吸引; 被解谜留住; 160关逻辑挑战; 把猫咪放对位置. On right, black-white hero kitten on embroidered sage cream mat beside a clean 5x5 solid-color cell board matching reference, two cat face tokens and sparse white X marks. Board is clear, not distorted.",
+      "refs": [
+        "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-64d6461f-92a8-4a2b-9a50-df2a8068633e.png",
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png"
+      ],
+      "source": "work/宣传图源文件/20261105/logic-wide.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-92e79575-09e5-46ec-aee5-8d91d4bc866a.png"
+    },
+    {
+      "key": "adoption-wide",
+      "dest": "upload-1280x720/02-adoption.jpg",
+      "prompt": "Use case: ads-marketing. Recompose the supplied portrait poster into a finished LANDSCAPE 16:9 promotional image, 1920x1080 composition, for the SAME mobile game. Image 1 is the approved portrait campaign design to translate, image 2 is the exact current brand logo 喵了个占. Preserve character identities, warm sunlit cat room, airy cream and terracotta with sage accents, rounded buttery embossed Chinese lettering and light soft 3D materials. DO NOT crop the portrait or place it in a phone; create a new natural full-width scene composed for landscape. Keep logo and text in left half with generous readable hierarchy; kitten(s) and theme objects grouped on right half. ALL logo, headlines, cats, board/calendar must be fully visible, 6% safe margin. Keep background consistent across full canvas. No screenshots, no phone border, no QR codes, no fake badges. Use EXACT text: 喵了个占; 再过一关; 离新猫咪更近一点; 每完成20关，解锁一位新伙伴; 8位伙伴，等你慢慢集齐. Group exactly nine kittens on a cream sage-trimmed rug at right, one black-white mascot plus eight different coat companions. Foreground orange and black-white kittens largest, others small behind. All clear and uncropped.",
+      "refs": [
+        "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-1f768c98-c282-4653-a294-f264c5b0f83f.png",
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png"
+      ],
+      "source": "work/宣传图源文件/20261105/adoption-wide.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-eb43f4c4-4acb-4bf9-b901-9311f67bb366.png"
+    },
+    {
+      "key": "daily-wide",
+      "dest": "upload-1280x720/03-daily.jpg",
+      "prompt": "Use case: ads-marketing. Recompose the supplied portrait poster into a finished LANDSCAPE 16:9 promotional image, 1920x1080 composition, for the SAME mobile game. Image 1 is the approved portrait campaign design to translate, image 2 is the exact current brand logo 喵了个占. Preserve character identities, warm sunlit cat room, airy cream and terracotta with sage accents, rounded buttery embossed Chinese lettering and light soft 3D materials. DO NOT crop the portrait or place it in a phone; create a new natural full-width scene composed for landscape. Keep logo and text in left half with generous readable hierarchy; kitten(s) and theme objects grouped on right half. ALL logo, headlines, cats, board/calendar must be fully visible, 6% safe margin. Keep background consistent across full canvas. No screenshots, no phone border, no QR codes, no fake badges. Use EXACT text: 喵了个占; 每天一道题; 给自己一点小成就; 今日挑战 · 每日同题; 一只猫，一格好心情. At right, exact black-white kitten leaning over cream desktop calendar with seven columns, sparse paw stamps, one sage highlighted day, small colorful 5x5 puzzle board next to it on cream cloth mat. No tiny unreadable additional text.",
+      "refs": [
+        "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-414fcc07-d5bc-4440-9a03-9179ba5c71e6.png",
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png"
+      ],
+      "source": "work/宣传图源文件/20261105/daily-wide.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-7ff22b07-3fc7-45e5-9174-ede4a8593a2c.png"
+    },
+    {
+      "key": "logic-tall",
+      "dest": "upload-720x1280/01-logic.jpg",
+      "prompt": "Use case: precise-object-edit. Edit target image 1 is the freshly approved 2:3 portrait game campaign poster. Image 2 is the exact brand logo, keep its wording and creamy styling. Make a tall 9:16 mobile story/poster composition, intended 720x1280. Preserve ALL exact Chinese words and the same kitten identities, existing colors, cozy sunlit cat room, buttery cream puffy typography with terracotta backing and sage accents. The entire poster must be artistically recomposed to fit 9:16 with NO cutting off headline, logo, cats, board or bottom CTA. Expand vertically with beautiful room space and mat/floor, distribute content gracefully over new height; do not add borders or blur strips, no tiny duplicate poster in background. Keep text well within 7% safe edge margins, fully legible. Preserve correct black-white kitten markings, soft amber eyes. No new text. Keep the 5x5 puzzle board's exactly five columns and five rows and solid colors, two cat face tokens, only sparse white X marks.",
+      "refs": [
+        "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-64d6461f-92a8-4a2b-9a50-df2a8068633e.png",
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png"
+      ],
+      "source": "work/宣传图源文件/20261105/logic-tall.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-e85a15f4-f87e-4a0c-ab42-8620b69fc865.png"
+    },
+    {
+      "key": "adoption-tall",
+      "dest": "upload-720x1280/02-adoption.jpg",
+      "prompt": "Use case: precise-object-edit. Edit target image 1 is the freshly approved 2:3 portrait game campaign poster. Image 2 is the exact brand logo, keep its wording and creamy styling. Make a tall 9:16 mobile story/poster composition, intended 720x1280. Preserve ALL exact Chinese words and the same kitten identities, existing colors, cozy sunlit cat room, buttery cream puffy typography with terracotta backing and sage accents. The entire poster must be artistically recomposed to fit 9:16 with NO cutting off headline, logo, cats, board or bottom CTA. Expand vertically with beautiful room space and mat/floor, distribute content gracefully over new height; do not add borders or blur strips, no tiny duplicate poster in background. Keep text well within 7% safe edge margins, fully legible. Preserve correct black-white kitten markings, soft amber eyes. No new text. ",
+      "refs": [
+        "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-1f768c98-c282-4653-a294-f264c5b0f83f.png",
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png"
+      ],
+      "source": "work/宣传图源文件/20261105/adoption-tall.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-33c8e3bc-2d39-48d7-8861-1f5b60f6ea14.png"
+    },
+    {
+      "key": "daily-tall",
+      "dest": "upload-720x1280/03-daily.jpg",
+      "prompt": "Use case: precise-object-edit. Edit target image 1 is the freshly approved 2:3 portrait game campaign poster. Image 2 is the exact brand logo, keep its wording and creamy styling. Make a tall 9:16 mobile story/poster composition, intended 720x1280. Preserve ALL exact Chinese words and the same kitten identities, existing colors, cozy sunlit cat room, buttery cream puffy typography with terracotta backing and sage accents. The entire poster must be artistically recomposed to fit 9:16 with NO cutting off headline, logo, cats, board or bottom CTA. Expand vertically with beautiful room space and mat/floor, distribute content gracefully over new height; do not add borders or blur strips, no tiny duplicate poster in background. Keep text well within 7% safe edge margins, fully legible. Preserve correct black-white kitten markings, soft amber eyes. No new text. ",
+      "refs": [
+        "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-414fcc07-d5bc-4440-9a03-9179ba5c71e6.png",
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png"
+      ],
+      "source": "work/宣传图源文件/20261105/daily-tall.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-68141c1e-0dfd-4619-9b4f-6c9ec800bbfd.png"
+    },
+    {
+      "key": "share",
+      "dest": "share-500x400.png",
+      "prompt": "Use case: ads-marketing. Follow current game art exactly from references: sunlit warm peach cat room, sheer ivory curtains and green leaves, cream embroidered mat with sage edge, lightweight soft creamy 3D terracotta and sage UI molding. Hero is exact black-white kitten with amber eyes, white muzzle/chest, white eyebrows, preserve identity. Brand logo is EXACT Chinese 喵了个占 in puffy rounded ivory lettering on terracotta cat-ear plaque with sage ribbon and pink paw, do not change it. Create a finished 5:4 landscape social sharing card composition, 1250x1000 proportions, to be legible downscaled to 500x400. Reference 1 is campaign, 2 exact logo, 3 hero. Prominent brand logo in upper left, smiling black-white hero kitten sitting naturally on cream sage mat in right half, clean cream framed 5 by 5 board at lower left with solid pink/mint/lavender/yellow/blue cells and two small cat face tokens. Text ONLY logo 喵了个占 and bottom warm terracotta capsule 把猫咪放对位置 in puffy cream lettering. No other text, no phone, no QR code, no tiny interface elements. Keep subject and lettering away from edges, spacious stylish cream depth, clear focal point.",
+      "refs": [
+        "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-64d6461f-92a8-4a2b-9a50-df2a8068633e.png",
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png"
+      ],
+      "source": "work/宣传图源文件/20261105/share.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-1bae4f2b-93f5-43f8-afb7-773502278411.png"
+    },
+    {
+      "key": "wechat",
+      "dest": "wechat-cover/喵了个占-通用素材封面-650x250.jpg",
+      "prompt": "Use case: ads-marketing. Follow current game art exactly from references: sunlit warm peach cat room, sheer ivory curtains and green leaves, cream embroidered mat with sage edge, lightweight soft creamy 3D terracotta and sage UI molding. Hero is exact black-white kitten with amber eyes, white muzzle/chest, white eyebrows, preserve identity. Brand logo is EXACT Chinese 喵了个占 in puffy rounded ivory lettering on terracotta cat-ear plaque with sage ribbon and pink paw, do not change it. Create an extra-wide 13:5 horizontal WeChat cover, intended 650x250, 1560x600 composition. The SAME campaign style, NOT a cropped poster. Very simple single-row composition for tiny banner: prominent complete brand logo at left occupying 40% canvas width, happy exact black-white kitten on its cream sage mat in middle, cream framed square 5x5 solid-color puzzle board at right behind it. Warm sunlit wall, window and hints of leaves subtly behind, airy uncluttered. Text ONLY the exact logo 喵了个占. No slogan, no captions. Entire logo and hero ears, eyes, paws and whole board fully fit within 8% safe edges. No phone, no QR code, no ads or platform branding.",
+      "refs": [
+        "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-64d6461f-92a8-4a2b-9a50-df2a8068633e.png",
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png"
+      ],
+      "source": "work/宣传图源文件/20261105/wechat.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-1dc00635-64e2-4876-bf4a-9d8543bc81c0.png"
+    },
+    {
+      "key": "app-icon-final",
+      "dest": "taptap-materials/占了个喵-图标-1024x1024.png",
+      "refs": [
+        "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-a6248f95-d8ee-4fdf-9f46-f1d62979742b.png"
+      ],
+      "transparent": false,
+      "prompt": "Use case: precise-object-edit. Edit ONLY the four black outer CORNERS of this square icon. Replace the pure black outside the rounded cream frame in all four corners with a matching warm ivory cream solid background, so the entire canvas is fully opaque ivory at every outer edge and corner. Preserve EXACTLY the kitten, facial features, tiles, room, cream frame, lighting, all proportions and square 1:1 composition. DO NOT add any new content. No black, no dark vignette in outer corners, no transparency, no text. This must be a fully opaque square 1024x1024 app icon with light cream corners.",
+      "source": "work/宣传图源文件/20261105/app-icon-final.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-a9a5ab5c-931d-41d9-8350-fbe1fc8bc391.png"
+    },
+    {
+      "key": "feature-puzzle",
+      "dest": "卖点图标/puzzle-80x80.png",
+      "prompt": "Use case: stylized-concept. Create ONE finished square 1:1 small marketing feature icon for the mobile game 喵了个占, to be downsampled to exactly 80x80 pixels. Reference images are the CURRENT game's soft cream molded 3D style and mascot. Use rounded ivory/cream raised tile backing with subtle bevel, warm terracotta and sage green accents. Clean sparse bold forms, shallow dimensional relief, gentle top-left illumination, no thick extrusions, no complicated room background. Genuine transparent outside the rounded cream icon tile, keep 5% transparent outer padding and delicate small shadow within safe area. No words, no Chinese text, no letters, no digits, no caption. Large readable primary object fills 75% of icon, uncluttered. Feature is logic puzzle: 3x3 grid of solid pink, sage mint, lavender, warm yellow, sky blue game square tiles on the cream backing; a single cream paw token with terracotta pads on center cell, one small clean cream checkmark on a corner cell. Crisp aligned board, no cat head, no jigsaw piece shapes.",
+      "refs": [
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png",
+        "D:/woooooooooooooooork/cat-puzzle/work/游戏截图/calendar.png"
+      ],
+      "source": "work/宣传图源文件/20261105/feature-puzzle.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-b10ff76d-57c2-428a-a013-c9ac810627c6.png"
+    },
+    {
+      "key": "feature-companions",
+      "dest": "卖点图标/companions-80x80.png",
+      "prompt": "Use case: stylized-concept. Create ONE finished square 1:1 small marketing feature icon for the mobile game 喵了个占, to be downsampled to exactly 80x80 pixels. Reference images are the CURRENT game's soft cream molded 3D style and mascot. Use rounded ivory/cream raised tile backing with subtle bevel, warm terracotta and sage green accents. Clean sparse bold forms, shallow dimensional relief, gentle top-left illumination, no thick extrusions, no complicated room background. Genuine transparent outside the rounded cream icon tile, keep 5% transparent outer padding and delicate small shadow within safe area. No words, no Chinese text, no letters, no digits, no caption. Large readable primary object fills 75% of icon, uncluttered. Feature is collecting cat companions: three big adorable CAT HEADS together on cream backing, central familiar black-white kitten with amber eyes and white eyebrow markings, smaller orange and silver-gray kitten heads behind on sides. Small cream paws rest on the lower border, one tiny terracotta heart above. Soft rounded expressive features simplified for 80px readability.",
+      "refs": [
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png"
+      ],
+      "transparent": true,
+      "source": "work/宣传图源文件/20261105/feature-companions.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-84ebbcb2-8120-421b-9ebb-9b9c6cccd1a9.png"
+    },
+    {
+      "key": "feature-daily",
+      "dest": "卖点图标/daily-80x80.png",
+      "prompt": "Use case: stylized-concept. Create ONE finished square 1:1 small marketing feature icon for the mobile game 喵了个占, to be downsampled to exactly 80x80 pixels. Reference images are the CURRENT game's soft cream molded 3D style and mascot. Use rounded ivory/cream raised tile backing with subtle bevel, warm terracotta and sage green accents. Clean sparse bold forms, shallow dimensional relief, gentle top-left illumination, no thick extrusions, no complicated room background. Genuine transparent outside the rounded cream icon tile, keep 5% transparent outer padding and delicate small shadow within safe area. No words, no Chinese text, no letters, no digits, no caption. Large readable primary object fills 75% of icon, uncluttered. Feature is daily challenge: a large simplified cream tear-off desk CALENDAR with terracotta top band and two warm gold binding rings, three by three clean inset small date squares, center sage highlighted day bearing a single terracotta paw stamp. One tiny gold star at upper-right corner. Simplified beautiful rounded creamy 3D illustration, no cat head, no actual dates or text.",
+      "refs": [
+        "D:/woooooooooooooooork/cat-puzzle/ui-art/logo.png",
+        "D:/woooooooooooooooork/cat-puzzle/assets/cat-idle.png",
+        "D:/woooooooooooooooork/cat-puzzle/work/游戏截图/calendar.png"
+      ],
+      "source": "work/宣传图源文件/20261105/feature-daily.png",
+      "originalSource": "C:\\Users\\TianXuFeng\\.codex\\generated_images\\01a1a46c-9e26-7d20-a0c0-bd4de3de2bef\\exec-69d90bcd-6065-44b7-9559-0305ca91e70a.png"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "logic-master",
+      "file": "01-logic.png",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "key": "adoption-master",
+      "file": "02-adoption.png",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "key": "daily-master",
+      "file": "03-daily.png",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "key": "logic-wide",
+      "file": "upload-1280x720/01-logic.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "key": "adoption-wide",
+      "file": "upload-1280x720/02-adoption.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "key": "daily-wide",
+      "file": "upload-1280x720/03-daily.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "key": "logic-tall",
+      "file": "upload-720x1280/01-logic.jpg",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "key": "adoption-tall",
+      "file": "upload-720x1280/02-adoption.jpg",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "key": "daily-tall",
+      "file": "upload-720x1280/03-daily.jpg",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "key": "share",
+      "file": "share-500x400.png",
+      "width": 500,
+      "height": 400
+    },
+    {
+      "key": "wechat",
+      "file": "wechat-cover/喵了个占-通用素材封面-650x250.jpg",
+      "width": 650,
+      "height": 250
+    },
+    {
+      "key": "app-icon-final",
+      "file": "taptap-materials/占了个喵-图标-1024x1024.png",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "key": "feature-puzzle",
+      "file": "卖点图标/puzzle-80x80.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "key": "feature-companions",
+      "file": "卖点图标/companions-80x80.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "key": "feature-daily",
+      "file": "卖点图标/daily-80x80.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "key": "logic-wide",
+      "file": "taptap-materials/占了个喵-宣传图-1920x1080.jpg",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "validation": [
+    {
+      "key": "logic-master",
+      "file": "01-logic.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "bytes": 645037,
+      "oldSha256": "b017d581c6c3c11f80ec68b98f621e1473ab540dd93a9f7e8d35257f2ad3cdea",
+      "newSha256": "d0113feb6567814ba0ea9e5c7fda5a6d3306f96fb2afb49b97cbff3a73565158"
+    },
+    {
+      "key": "adoption-master",
+      "file": "02-adoption.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "bytes": 766047,
+      "oldSha256": "622154b8045c98fb0b3fe2d0d06d08755de7263136f2cc529413e50e3df09aa9",
+      "newSha256": "b27df8bc19c8c94197288ac5ea41e55f26a2add92838d1b64b1c6a21cfe48a20"
+    },
+    {
+      "key": "daily-master",
+      "file": "03-daily.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "bytes": 681175,
+      "oldSha256": "96843a9695f79b3f5dc2c1b1d32ec5049693d81877faa61f055b02498dfa4a9c",
+      "newSha256": "e4811fa138ca438b3e673f7aa7790bfad22293a2918cedc4c6d3b6374a2c5d84"
+    },
+    {
+      "key": "logic-wide",
+      "file": "upload-1280x720/01-logic.jpg",
+      "width": 1280,
+      "height": 720,
+      "format": "jpeg",
+      "bytes": 300814,
+      "oldSha256": "24b38dce137ebd7889d60963a412def88f17773e020f6a4375ce32b76d159d4c",
+      "newSha256": "8ea827beb38666d8e668ec14fc5c78ec9c7e90e30bd9420be8f03ee071d43280"
+    },
+    {
+      "key": "adoption-wide",
+      "file": "upload-1280x720/02-adoption.jpg",
+      "width": 1280,
+      "height": 720,
+      "format": "jpeg",
+      "bytes": 319528,
+      "oldSha256": "fa3a40859d514968d7ea6539c8cb79fb4c7df16bbd280a18d2862bf81d45981c",
+      "newSha256": "ed71008a31a82b72e65414de312a83eafe3e8ce473db6dd8904913ec86ae5ebb"
+    },
+    {
+      "key": "daily-wide",
+      "file": "upload-1280x720/03-daily.jpg",
+      "width": 1280,
+      "height": 720,
+      "format": "jpeg",
+      "bytes": 282251,
+      "oldSha256": "8bb449d2afaafe4ca52d0672d7004fed06fe50f61f581ef36631f1c80aca40c6",
+      "newSha256": "828450e6d525e3ba2c802d827c1517f858d2a2f265646f065114f7be1360c6d4"
+    },
+    {
+      "key": "logic-tall",
+      "file": "upload-720x1280/01-logic.jpg",
+      "width": 720,
+      "height": 1280,
+      "format": "jpeg",
+      "bytes": 298060,
+      "oldSha256": "cd209bacd788938fa325156dbbe5e4648281fb2fcf2c026a2a503d1488d958e8",
+      "newSha256": "2994c9440c1265bbfaeb4967bde2ebdd91d3f4afd3b55e5739782f5c2ad32dc5"
+    },
+    {
+      "key": "adoption-tall",
+      "file": "upload-720x1280/02-adoption.jpg",
+      "width": 720,
+      "height": 1280,
+      "format": "jpeg",
+      "bytes": 319701,
+      "oldSha256": "efa6a7c2ab04b7d87ecdbdd08f69bbe47f3551982ddd555d560c6c7ff088ae45",
+      "newSha256": "57445eaeb4be347448f512974c873366166dd8f7b381cf5d02cfe82de79c3a05"
+    },
+    {
+      "key": "daily-tall",
+      "file": "upload-720x1280/03-daily.jpg",
+      "width": 720,
+      "height": 1280,
+      "format": "jpeg",
+      "bytes": 283815,
+      "oldSha256": "5b11395a4010a6155ecaddfeaf984209429ebb7b95954c2ee7ba15dc15508158",
+      "newSha256": "37991930645503a9fcd1933d465db0dd259d179005196f0b55b39892e5ffbc65"
+    },
+    {
+      "key": "share",
+      "file": "share-500x400.png",
+      "width": 500,
+      "height": 400,
+      "format": "png",
+      "bytes": 100286,
+      "oldSha256": "0a16aa4d2397801a20e048bab6ed5dd8be31cfe51cb4d4b42356d063acac012f",
+      "newSha256": "a8d463083ddb91538c8bfef69e9e6974edaf90a69be6ed01fec09b2ddc982f63"
+    },
+    {
+      "key": "wechat",
+      "file": "wechat-cover/喵了个占-通用素材封面-650x250.jpg",
+      "width": 650,
+      "height": 250,
+      "format": "jpeg",
+      "bytes": 58714,
+      "oldSha256": "805acc1b267b976e53fd47b6703db2416923210baa78de79b12b55b3941d50e7",
+      "newSha256": "2504e995b98aaacfe6dc1f2701bfeac2afa3e56f20585aab764cc8f25848a670"
+    },
+    {
+      "key": "app-icon-final",
+      "file": "taptap-materials/占了个喵-图标-1024x1024.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "png",
+      "bytes": 422907,
+      "oldSha256": "63f418e0f0a5bcd82568ddfc177fa39fdbe3241d9200f65c4c5444bfda5843ba",
+      "newSha256": "75f4a821f81674317955f4c2a3e62be91dad02c3a1f4f61f0f6d4064a9a85e59"
+    },
+    {
+      "key": "feature-puzzle",
+      "file": "卖点图标/puzzle-80x80.png",
+      "width": 80,
+      "height": 80,
+      "format": "png",
+      "bytes": 4265,
+      "oldSha256": "ac9b728b04a92d5db4023f62c1b1bcbf5c6f3b0d1b976cc05388ae4c0b2f3071",
+      "newSha256": "10fddc4c1a929915cb4a1b0544fc563e08182c8f20c7b7c878f7fb5ade2d953e"
+    },
+    {
+      "key": "feature-companions",
+      "file": "卖点图标/companions-80x80.png",
+      "width": 80,
+      "height": 80,
+      "format": "png",
+      "bytes": 5621,
+      "oldSha256": "d117fe85aadab6ed250d0022621105669295df35dee5593f710da2eaefc9eebd",
+      "newSha256": "11e60e75086568366868e225cdef0323c366758fdf811d158fd5b4802bf1c16e"
+    },
+    {
+      "key": "feature-daily",
+      "file": "卖点图标/daily-80x80.png",
+      "width": 80,
+      "height": 80,
+      "format": "png",
+      "bytes": 5099,
+      "oldSha256": "0a52f86ddd5e204f6ecc2ef5dad4fa5f6c0e3281cc4f90be2c967469de3553e2",
+      "newSha256": "ef2e7af75cdb3d9a9f32c05f1cb9fb2f58e25eee0d0439f98ce9917c52a9235c"
+    },
+    {
+      "key": "logic-wide",
+      "file": "taptap-materials/占了个喵-宣传图-1920x1080.jpg",
+      "width": 1920,
+      "height": 1080,
+      "format": "jpeg",
+      "bytes": 537571,
+      "oldSha256": "255caf3c606d4ef6ff8da2699f69e06e6fce60a7ab6978defbbb35023c4e7c59",
+      "newSha256": "7a6ae6d01245c9ea71cb09241ab57fc14e8f08409e64bedf84114e3f38c5ce28"
+    }
+  ]
+}
